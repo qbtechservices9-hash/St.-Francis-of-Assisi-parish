@@ -163,10 +163,10 @@
                       {{ $slide['title'] ?? 'Welcome to our parish' }}
                     </h1>
                     @if (filled($slide['subtitle'] ?? null))
-                      <p class="text-xl text-white/85 mt-4">{{ $slide['subtitle'] }}</p>
+                      <p class="text-xl text-white/90 mt-4 font-medium">{{ $slide['subtitle'] }}</p>
                     @endif
                     @if (filled($slide['description'] ?? null))
-                      <p class="text-lg text-white/75 mt-6 max-w-2xl">{{ \Illuminate\Support\Str::limit($slide['description'], 180) }}</p>
+                      <p class="text-lg text-white/80 mt-5 max-w-2xl leading-relaxed">{{ \Illuminate\Support\Str::limit($slide['description'], 180) }}</p>
                     @endif
 
                     <div class="flex flex-col sm:flex-row gap-4 mt-8">
@@ -177,34 +177,6 @@
                         {{ $slide['secondary_cta_label'] ?? 'Visit Us' }}
                       </a>
                     </div>
-
-                    <div class="hero-quick-grid mt-8">
-                      <article class="hero-quick-card">
-                        <p class="hero-quick-label">Sunday Worship</p>
-                        <p class="hero-quick-value">
-                          {{ $primaryService?->time ?? ($siteSettings['service_sunday'] ?? '7:00 AM & 9:30 AM') }}
-                        </p>
-                        <p class="hero-quick-meta">
-                          {{ $primaryService?->title ?? 'Mass at the parish sanctuary' }}
-                        </p>
-                      </article>
-
-                      <article class="hero-quick-card">
-                        <p class="hero-quick-label">Parish Location</p>
-                        <p class="hero-quick-value">
-                          {{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}
-                        </p>
-                        <p class="hero-quick-meta">
-                          {{ $siteSettings['church_city'] ?? 'Accra, Ghana' }}
-                        </p>
-                      </article>
-
-                      <article class="hero-quick-card">
-                        <p class="hero-quick-label">First-Time Guests</p>
-                        <p class="hero-quick-value">Warm Welcome</p>
-                        <p class="hero-quick-meta">Join us for worship, fellowship, and holy sacraments.</p>
-                      </article>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -212,8 +184,8 @@
           </div>
 
           @if ($renderSlideCount > 1)
-            <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-              <div class="flex items-center gap-3" role="tablist" aria-label="Hero slides">
+            <div class="mt-7 flex items-center justify-between gap-5">
+              <div class="flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
                 @foreach ($renderSlides as $index => $slide)
                   <button
                     type="button"
@@ -226,7 +198,7 @@
                   ></button>
                 @endforeach
               </div>
-              <div class="flex items-center gap-3">
+              <div class="flex items-center gap-2">
                 <button type="button" class="hero-arrow" data-hero-prev aria-label="Previous hero slide">
                   <span aria-hidden="true">&larr;</span> Previous
                 </button>
@@ -236,6 +208,34 @@
               </div>
             </div>
           @endif
+        </div>
+
+        <div class="hero-quick-grid mt-8">
+          <article class="hero-quick-card">
+            <p class="hero-quick-label">Sunday Worship</p>
+            <p class="hero-quick-value">
+              {{ $primaryService?->time ?? ($siteSettings['service_sunday'] ?? '7:00 AM & 9:30 AM') }}
+            </p>
+            <p class="hero-quick-meta">
+              {{ $primaryService?->title ?? 'Mass at the parish sanctuary' }}
+            </p>
+          </article>
+
+          <article class="hero-quick-card">
+            <p class="hero-quick-label">Parish Location</p>
+            <p class="hero-quick-value">
+              {{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}
+            </p>
+            <p class="hero-quick-meta">
+              {{ $siteSettings['church_city'] ?? 'Accra, Ghana' }}
+            </p>
+          </article>
+
+          <article class="hero-quick-card">
+            <p class="hero-quick-label">First-Time Guests</p>
+            <p class="hero-quick-value">Warm Welcome</p>
+            <p class="hero-quick-meta">Join us for worship, fellowship, and holy sacraments.</p>
+          </article>
         </div>
       </div>
 
@@ -338,7 +338,7 @@
   </div>
 </section>
 
-<section class="pt-24 md:pt-28 pb-16 md:pb-20 bg-white">
+<section class="pt-24 md:pt-28 pb-16 md:pb-20 bg-white dark:bg-slate-950">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
       <div>
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="relative">
-        <div class="absolute -top-5 -left-5 h-20 w-20 rounded-full bg-slate-200"></div>
+        <div class="absolute -top-5 -left-5 h-20 w-20 rounded-full bg-slate-200 dark:bg-slate-800"></div>
         <div class="relative h-[420px] rounded-3xl overflow-hidden shadow-[0_22px_50px_rgba(15,23,42,0.12)] media-frame">
           <img src="{{ filled($welcomeImage) ? $welcomeImage : asset('images/logo.jpg') }}" alt="Parish life" class="w-full h-full object-cover" loading="lazy">
         </div>
@@ -370,7 +370,7 @@
 </section>
 
 @if ($features->isNotEmpty())
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <p class="section-kicker">Why Join Us</p>
@@ -381,11 +381,11 @@
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         @foreach ($features->take(4) as $feature)
           <article class="card p-6">
-            <div class="h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">
+            <div class="h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 flex items-center justify-center text-lg font-semibold">
               {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($feature['title'] ?? 'P', 0, 1)) }}
             </div>
             <h3 class="text-xl mt-4">{{ $feature['title'] ?? '' }}</h3>
-            <p class="text-sm text-slate-600 mt-2">{{ $feature['text'] ?? '' }}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">{{ $feature['text'] ?? '' }}</p>
           </article>
         @endforeach
       </div>
@@ -394,7 +394,7 @@
 @endif
 
 @if ($serviceCards->isNotEmpty())
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-5">
         <div>
@@ -412,9 +412,9 @@
           <article class="card p-6">
             <p class="section-kicker !tracking-[0.22em]">{{ $schedule->day_of_week }}</p>
             <h3 class="text-xl mt-3">{{ $schedule->title }}</h3>
-            <p class="text-sm text-slate-600 mt-2">{{ $schedule->time }}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">{{ $schedule->time }}</p>
             @if ($schedule->location)
-              <p class="text-sm text-slate-500 mt-2">{{ $schedule->location }}</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">{{ $schedule->location }}</p>
             @endif
           </article>
         @endforeach
@@ -423,7 +423,7 @@
   </section>
 @endif
 
-<section class="py-20 bg-white">
+<section class="py-20 bg-white dark:bg-slate-950">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-5">
       <div>
@@ -451,22 +451,22 @@
           @endif
           <p class="section-kicker !tracking-[0.22em]">{{ \Illuminate\Support\Carbon::parse($event->date)->format('M d') }}</p>
           <h3 class="text-lg mt-2">{{ $event->title }}</h3>
-          <p class="text-sm text-slate-600 mt-2">
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
             {{ \Illuminate\Support\Carbon::parse($event->time)->format('g:i A') }}
           </p>
           @if ($event->location)
-            <p class="text-sm text-slate-500 mt-1">{{ $event->location }}</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{{ $event->location }}</p>
           @endif
         </article>
       @empty
-        <div class="xl:col-span-4 card p-8 text-center text-slate-600">No upcoming events have been published yet.</div>
+        <div class="xl:col-span-4 card p-8 text-center text-slate-600 dark:text-slate-400">No upcoming events have been published yet.</div>
       @endforelse
     </div>
   </div>
 </section>
 
 @if ($latestSermon)
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-5">
         <div>

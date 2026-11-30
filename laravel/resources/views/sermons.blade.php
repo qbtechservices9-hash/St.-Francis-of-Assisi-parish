@@ -18,7 +18,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         @forelse ($sermons as $sermon)
@@ -29,10 +29,10 @@
             <p class="section-kicker !tracking-[0.22em]">{{ $sermon->date?->format('M d, Y') }}</p>
             <h3 class="text-xl mt-3">{{ $sermon->title }}</h3>
             @if ($sermon->preacher)
-              <p class="text-sm text-slate-600 mt-2">Priest/Friar: {{ $sermon->preacher }}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Priest/Friar: {{ $sermon->preacher }}</p>
             @endif
             @if ($sermon->summary)
-              <p class="text-sm text-slate-600 mt-3">{{ $sermon->summary }}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">{{ $sermon->summary }}</p>
             @endif
             <div class="mt-4 flex flex-wrap gap-3 items-center">
               <a href="{{ route('sermons.show', $sermon) }}" class="btn btn-soft">
@@ -49,8 +49,8 @@
         @empty
           <div class="col-span-full">
             <div class="surface-soft p-10 text-center">
-              <h3 class="text-2xl font-semibold text-slate-900">No Sermons Yet</h3>
-              <p class="text-slate-600 mt-3">Sermons will appear here once they are published.</p>
+              <h3 class="text-2xl font-semibold text-slate-900 dark:text-white">No Sermons Yet</h3>
+              <p class="text-slate-600 dark:text-slate-300 mt-3">Sermons will appear here once they are published.</p>
               <a href="{{ route('home') }}" class="btn btn-soft mt-6">Back to Home</a>
             </div>
           </div>

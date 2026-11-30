@@ -20,7 +20,7 @@
     </div>
   </section>
 
-  <section class="sticky-filter-bar py-6 bg-white/90 border-b sticky z-40 backdrop-blur">
+  <section class="sticky-filter-bar py-6 bg-white/90 dark:bg-slate-950/90 border-b dark:border-slate-800 sticky z-40 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="surface-soft p-3">
         <div class="flex flex-wrap gap-2 justify-center">
@@ -31,7 +31,7 @@
             @endphp
             <a
               href="{{ route('gallery', ['category' => $cat]) }}"
-              class="pill {{ $isActive ? 'bg-slate-900 text-white border-slate-900' : '' }}"
+              class="pill {{ $isActive ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white' : '' }}"
             >
               {{ $label }}
             </a>
@@ -41,7 +41,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 gallery-masonry">
         @forelse ($galleryItems as $item)
@@ -72,7 +72,7 @@
           @endphp
 
           <article class="card overflow-hidden group gallery-item">
-            <div class="relative aspect-[4/3] bg-slate-100 media-frame">
+            <div class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 media-frame">
               @if ($item->type === 'video')
                 <button
                   type="button"
@@ -91,7 +91,7 @@
                     class="w-full h-full object-cover"
                     loading="lazy"
                   >
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#3b2314]/75 via-[#3b2314]/25 to-transparent"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent"></div>
                   <div class="absolute inset-0 flex items-center justify-center">
                     <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg">
                       <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor">
@@ -124,20 +124,20 @@
             </div>
 
             <div class="p-4">
-              <h3 class="text-lg mb-1 group-hover:text-slate-900 transition-colors">{{ $item->title }}</h3>
+              <h3 class="text-lg mb-1 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">{{ $item->title }}</h3>
               @if ($item->description)
-                <p class="text-sm text-slate-600">{{ $item->description }}</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300">{{ $item->description }}</p>
               @endif
               <div class="mt-3 flex items-center justify-between gap-3">
-                <p class="text-xs text-slate-500">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
                   {{ \Illuminate\Support\Carbon::parse($item->date)->format('M d, Y') }}
                 </p>
-                <span class="text-xs rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
+                <span class="text-xs rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-slate-600 dark:text-slate-300">
                   {{ ucfirst($item->category) }}
                 </span>
               </div>
               @if ($item->type === 'video' && !$isEmbed && !$isPlayable)
-                <a href="{{ $item->media_url ?? $item->url }}" class="inline-block mt-3 text-sm text-slate-700 hover:text-slate-900" target="_blank" rel="noopener">
+                <a href="{{ $item->media_url ?? $item->url }}" class="inline-block mt-3 text-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white" target="_blank" rel="noopener">
                   Open video
                 </a>
               @endif
@@ -146,8 +146,8 @@
         @empty
           <div class="col-span-full">
             <div class="surface-soft p-10 text-center">
-              <h3 class="text-2xl font-semibold text-slate-900">No Media Found</h3>
-              <p class="text-slate-600 mt-3">No gallery items are available in this category yet.</p>
+              <h3 class="text-2xl font-semibold text-slate-900 dark:text-white">No Media Found</h3>
+              <p class="text-slate-600 dark:text-slate-300 mt-3">No gallery items are available in this category yet.</p>
               <a href="{{ route('gallery') }}" class="btn btn-soft mt-6">View All Media</a>
             </div>
           </div>

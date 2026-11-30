@@ -544,8 +544,34 @@ const initDirections = () => {
   });
 };
 
+const initThemeToggle = () => {
+  const toggles = document.querySelectorAll('[data-theme-toggle]');
+  if (!toggles.length) {
+    return;
+  }
+
+  const updateButtons = (isDark) => {
+    toggles.forEach((btn) => {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  };
+
+  const isCurrentDark = document.documentElement.classList.contains('dark');
+  updateButtons(isCurrentDark);
+
+  toggles.forEach((button) => {
+    button.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateButtons(isDark);
+    });
+  });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderOffset();
+  initThemeToggle();
   initMobileMenu();
   initReveal();
   initHeroSlider();

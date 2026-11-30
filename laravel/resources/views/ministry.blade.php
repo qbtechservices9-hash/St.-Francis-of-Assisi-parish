@@ -46,15 +46,15 @@
     </div>
   </section>
 
-  <section class="py-16 bg-white">
+  <section class="py-16 bg-white dark:bg-slate-950">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 xl:grid-cols-[2fr,1fr] gap-8">
         <article class="card p-7 md:p-8">
           <p class="section-kicker">About This Ministry</p>
           <h2 class="text-3xl font-semibold mt-3">{{ $ministry->name }}</h2>
-          <p class="text-slate-600 text-lg mt-5">{{ $ministry->description }}</p>
+          <p class="text-slate-600 dark:text-slate-300 text-lg mt-5">{{ $ministry->description }}</p>
           @if ($ministry->details)
-            <div class="mt-6 prose max-w-none text-slate-600 prose-headings:text-slate-900">
+            <div class="mt-6 prose max-w-none text-slate-600 dark:text-slate-300 prose-headings:text-slate-900 dark:prose-headings:text-white">
               {!! nl2br(e($ministry->details)) !!}
             </div>
           @endif
@@ -63,21 +63,21 @@
         <aside class="space-y-6">
           <div class="card p-6">
             <h3 class="text-xl font-semibold mb-4">Contact & Schedule</h3>
-            <div class="space-y-4 text-sm text-slate-700">
+            <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300">
               <div>
-                <p class="text-xs uppercase tracking-[0.15em] text-slate-500">Email</p>
-                <a class="text-slate-800 font-semibold hover:text-slate-900" href="mailto:{{ $ministry->contact_email }}">{{ $ministry->contact_email }}</a>
+                <p class="text-xs uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">Email</p>
+                <a class="text-slate-800 dark:text-slate-200 font-semibold hover:text-slate-900 dark:hover:text-white" href="mailto:{{ $ministry->contact_email }}">{{ $ministry->contact_email }}</a>
               </div>
               @if ($ministry->contact_phone)
                 <div>
-                  <p class="text-xs uppercase tracking-[0.15em] text-slate-500">Phone</p>
-                  <a class="text-slate-800 font-semibold hover:text-slate-900" href="tel:{{ $ministry->contact_phone }}">{{ $ministry->contact_phone }}</a>
+                  <p class="text-xs uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">Phone</p>
+                  <a class="text-slate-800 dark:text-slate-200 font-semibold hover:text-slate-900 dark:hover:text-white" href="tel:{{ $ministry->contact_phone }}">{{ $ministry->contact_phone }}</a>
                 </div>
               @endif
               @if ($ministry->meeting_time)
                 <div>
-                  <p class="text-xs uppercase tracking-[0.15em] text-slate-500">Meeting Time</p>
-                  <p class="font-semibold text-slate-900">{{ $ministry->meeting_time }}</p>
+                  <p class="text-xs uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">Meeting Time</p>
+                  <p class="font-semibold text-slate-900 dark:text-white">{{ $ministry->meeting_time }}</p>
                 </div>
               @endif
             </div>
@@ -85,7 +85,7 @@
           </div>
 
           <div class="surface-soft p-5">
-            <p class="text-sm text-slate-600">
+            <p class="text-sm text-slate-600 dark:text-slate-300">
               Interested in joining? Reach out and we will guide you through the next steps.
             </p>
           </div>
@@ -95,7 +95,7 @@
   </section>
 
   @if (!empty($mediaItems))
-    <section class="py-20 bg-slate-50">
+    <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
           <p class="section-kicker">Gallery</p>
@@ -142,7 +142,7 @@
                 @endif
               </div>
               @if ($caption)
-                <div class="p-4 text-sm text-slate-600">{{ $caption }}</div>
+                <div class="p-4 text-sm text-slate-600 dark:text-slate-300">{{ $caption }}</div>
               @endif
             </article>
           @endforeach

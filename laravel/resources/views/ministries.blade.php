@@ -18,7 +18,7 @@
     </div>
   </section>
 
-  <section class="py-16 bg-white">
+  <section class="py-16 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="surface-soft p-8 md:p-10 text-center">
         <p class="section-kicker">Belong & Serve</p>
@@ -31,7 +31,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
         @forelse ($ministries as $ministry)
@@ -47,18 +47,18 @@
             </div>
             <div class="p-6">
               <h3 class="text-2xl">{{ $ministry->name }}</h3>
-              <p class="text-slate-600 mt-3">{{ $ministry->description }}</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-3">{{ $ministry->description }}</p>
 
               <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-                <a href="mailto:{{ $ministry->contact_email }}" class="rounded-xl border border-slate-200 px-3 py-2 text-slate-800 font-semibold hover:bg-slate-100 transition-colors">
+                <a href="mailto:{{ $ministry->contact_email }}" class="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                   Email Coordinator
                 </a>
                 @if ($ministry->contact_phone)
-                  <a href="tel:{{ $ministry->contact_phone }}" class="rounded-xl border border-slate-200 px-3 py-2 text-slate-800 font-semibold hover:bg-slate-100 transition-colors">
+                  <a href="tel:{{ $ministry->contact_phone }}" class="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-800 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     Call Coordinator
                   </a>
                 @else
-                  <div class="rounded-xl border border-slate-200 px-3 py-2 text-slate-500">
+                  <div class="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-500 dark:text-slate-400">
                     Contact via email
                   </div>
                 @endif
@@ -72,8 +72,8 @@
         @empty
           <div class="col-span-full">
             <div class="surface-soft p-10 text-center">
-              <h3 class="text-2xl font-semibold text-slate-900">No Ministries Available</h3>
-              <p class="text-slate-600 mt-3">Ministries will appear here once they are added.</p>
+              <h3 class="text-2xl font-semibold text-slate-900 dark:text-white">No Ministries Available</h3>
+              <p class="text-slate-600 dark:text-slate-300 mt-3">Ministries will appear here once they are added.</p>
             </div>
           </div>
         @endforelse
@@ -81,7 +81,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
         <p class="section-kicker">How To Join</p>
@@ -90,19 +90,19 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="card p-6 text-center">
-          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">1</div>
+          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 flex items-center justify-center text-lg font-semibold">1</div>
           <h3 class="text-xl">Explore</h3>
-          <p class="text-slate-600 mt-3">Browse ministries and find one that fits your gifts and passion.</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-3">Browse ministries and find one that fits your gifts and passion.</p>
         </div>
         <div class="card p-6 text-center">
-          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">2</div>
+          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 flex items-center justify-center text-lg font-semibold">2</div>
           <h3 class="text-xl">Connect</h3>
-          <p class="text-slate-600 mt-3">Reach out to the coordinator and ask about next meeting dates.</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-3">Reach out to the coordinator and ask about next meeting dates.</p>
         </div>
         <div class="card p-6 text-center">
-          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">3</div>
+          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 flex items-center justify-center text-lg font-semibold">3</div>
           <h3 class="text-xl">Participate</h3>
-          <p class="text-slate-600 mt-3">Attend and start serving with the team in faith and unity.</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-3">Attend and start serving with the team in faith and unity.</p>
         </div>
       </div>
     </div>

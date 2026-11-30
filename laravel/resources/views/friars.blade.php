@@ -14,7 +14,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
         <p class="section-kicker">Service Timeline</p>
@@ -24,13 +24,13 @@
         </p>
       </div>
 
-      <div class="relative space-y-8 before:absolute before:left-7 before:top-0 before:h-full before:w-px before:bg-slate-200 md:before:left-[6.55rem]">
+      <div class="relative space-y-8 before:absolute before:left-7 before:top-0 before:h-full before:w-px before:bg-slate-200 dark:before:bg-slate-800 md:before:left-[6.55rem]">
         @forelse ($friars as $friar)
           <article class="relative pl-16 md:pl-32">
-            <div class="absolute left-4 top-10 h-7 w-7 rounded-full border-4 border-slate-50 bg-slate-900 shadow md:left-[5.7rem]"></div>
+            <div class="absolute left-4 top-10 h-7 w-7 rounded-full border-4 border-slate-50 dark:border-slate-900 bg-slate-900 dark:bg-slate-100 shadow md:left-[5.7rem]"></div>
             <div class="card overflow-hidden">
               <div class="grid grid-cols-1 md:grid-cols-[220px_1fr]">
-                <div class="bg-slate-100 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-200">
+                <div class="bg-slate-100 dark:bg-slate-800/80 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700">
                   @if ($friar->photo_url)
                     <img
                       src="{{ $friar->photo_url }}"
@@ -39,7 +39,7 @@
                       loading="lazy"
                     >
                   @else
-                    <div class="h-48 w-48 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
+                    <div class="h-48 w-48 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-100 text-5xl font-semibold">
                       {{ strtoupper(substr($friar->name, 0, 1)) }}
                     </div>
                   @endif
@@ -47,7 +47,7 @@
 
                 <div class="p-8">
                   <div class="flex flex-wrap items-center gap-3">
-                    <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
+                    <span class="inline-flex rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800 dark:text-slate-200">
                       {{ $friar->service_period_label }}
                     </span>
                   </div>
@@ -55,10 +55,10 @@
 
                   @if (!empty($friar->collaborators))
                     <div class="mt-6">
-                      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">Collaborators</p>
+                      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Collaborators</p>
                       <div class="flex flex-wrap gap-2 mt-3">
                         @foreach ($friar->collaborators as $collaborator)
-                          <span class="inline-flex rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600">
+                          <span class="inline-flex rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm text-slate-600 dark:text-slate-300">
                             {{ $collaborator }}
                           </span>
                         @endforeach
@@ -67,7 +67,7 @@
                   @endif
 
                   @if ($friar->notes)
-                    <p class="text-slate-600 text-lg leading-8 mt-6">{{ $friar->notes }}</p>
+                    <p class="text-slate-600 dark:text-slate-300 text-lg leading-8 mt-6">{{ $friar->notes }}</p>
                   @endif
                 </div>
               </div>

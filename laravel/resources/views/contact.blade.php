@@ -11,7 +11,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div class="card p-8">
@@ -22,7 +22,7 @@
             our parish, we're here to help.
           </p>
 
-          <div class="mt-8 space-y-6 text-slate-700">
+          <div class="mt-8 space-y-6 text-slate-700 dark:text-slate-300">
             <div>
               <h3 class="text-lg font-semibold mb-1">Address</h3>
               <p>
@@ -35,13 +35,13 @@
             <div>
               <h3 class="text-lg font-semibold mb-1">Phone</h3>
               <p>{{ $siteSettings['contact_phone'] ?? '+233 XX XXX XXXX' }}</p>
-              <p class="text-sm text-slate-500">{{ $siteSettings['office_hours_weekday'] ?? 'Monday - Friday, 9:00 AM - 5:00 PM' }}</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">{{ $siteSettings['office_hours_weekday'] ?? 'Monday - Friday, 9:00 AM - 5:00 PM' }}</p>
             </div>
 
             <div>
               <h3 class="text-lg font-semibold mb-1">Email</h3>
               <p>{{ $siteSettings['contact_email'] ?? 'info@stfrancisawoshie.org' }}</p>
-              <p class="text-sm text-slate-500">{{ $siteSettings['contact_email_note'] ?? 'We typically respond within 24-48 hours' }}</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">{{ $siteSettings['contact_email_note'] ?? 'We typically respond within 24-48 hours' }}</p>
             </div>
 
             <div>
@@ -77,22 +77,22 @@
             @csrf
 
             <div>
-              <label for="name" class="block text-slate-700 mb-2">Your Name *</label>
+              <label for="name" class="block text-slate-700 dark:text-slate-300 mb-2">Your Name *</label>
               <input type="text" id="name" name="name" value="{{ old('name') }}" required autocomplete="name" class="input">
             </div>
 
             <div>
-              <label for="email" class="block text-slate-700 mb-2">Email Address *</label>
+              <label for="email" class="block text-slate-700 dark:text-slate-300 mb-2">Email Address *</label>
               <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email" class="input">
             </div>
 
             <div>
-              <label for="phone" class="block text-slate-700 mb-2">Phone Number</label>
+              <label for="phone" class="block text-slate-700 dark:text-slate-300 mb-2">Phone Number</label>
               <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" autocomplete="tel" class="input">
             </div>
 
             <div>
-              <label for="subject" class="block text-slate-700 mb-2">Subject *</label>
+              <label for="subject" class="block text-slate-700 dark:text-slate-300 mb-2">Subject *</label>
               <select id="subject" name="subject" required class="input">
                 <option value="">Select a subject</option>
                 <option value="general" {{ old('subject') == 'general' ? 'selected' : '' }}>General Inquiry</option>
@@ -106,7 +106,7 @@
             </div>
 
             <div>
-              <label for="message" class="block text-slate-700 mb-2">Message *</label>
+              <label for="message" class="block text-slate-700 dark:text-slate-300 mb-2">Message *</label>
               <textarea id="message" name="message" required rows="6" class="input resize-none">{{ old('message') }}</textarea>
             </div>
 
@@ -114,7 +114,7 @@
               Send Message
             </button>
 
-            <p class="text-sm text-slate-500 text-center">
+            <p class="text-sm text-slate-500 dark:text-slate-400 text-center">
               * Required fields. We respect your privacy and will never share your information.
             </p>
           </form>
@@ -149,7 +149,7 @@
     $mapLink = $siteSettings['map_link'] ?? ('https://www.google.com/maps?q=' . urlencode($mapQuery));
   @endphp
 
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-8">
         <p class="section-kicker">Visit Us</p>
@@ -172,7 +172,7 @@
 
         <div class="card p-6 flex flex-col gap-4">
           <h3 class="text-xl font-semibold">Get Directions</h3>
-          <p class="text-sm text-slate-600">Use your current location to get turn-by-turn directions to the church.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Use your current location to get turn-by-turn directions to the church.</p>
           <button
             type="button"
             class="btn btn-primary"
@@ -189,7 +189,7 @@
           >
             Open in Google Maps
           </a>
-          <p class="text-xs text-slate-500">
+          <p class="text-xs text-slate-500 dark:text-slate-400">
             {{ $siteSettings['church_name'] ?? 'St. Francis Of Assisi Catholic Church' }}<br>
             {{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}, {{ $siteSettings['church_city'] ?? 'Accra, Ghana' }}
           </p>

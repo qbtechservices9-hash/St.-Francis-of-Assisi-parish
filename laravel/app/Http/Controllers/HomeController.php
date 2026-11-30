@@ -191,16 +191,38 @@ class HomeController extends Controller
         if (! empty($heroSlides)) {
             $homeContent['hero']['slides'] = $heroSlides;
         } else {
-            $homeContent['hero']['slides'] = [[
-                'title' => $homeContent['hero']['title'] ?? $defaults['hero']['title'],
-                'subtitle' => $homeContent['hero']['subtitle'] ?? $defaults['hero']['subtitle'],
-                'description' => $homeContent['hero']['description'] ?? $defaults['hero']['description'],
-                'background_image' => $homeContent['hero']['background_image'] ?? $defaults['hero']['background_image'],
-                'primary_cta_label' => $homeContent['hero']['primary_cta_label'] ?? $defaults['hero']['primary_cta_label'],
-                'primary_cta_url' => $homeContent['hero']['primary_cta_url'] ?? $defaults['hero']['primary_cta_url'],
-                'secondary_cta_label' => $homeContent['hero']['secondary_cta_label'] ?? $defaults['hero']['secondary_cta_label'],
-                'secondary_cta_url' => $homeContent['hero']['secondary_cta_url'] ?? $defaults['hero']['secondary_cta_url'],
-            ]];
+            $homeContent['hero']['slides'] = [
+                [
+                    'title' => $homeContent['hero']['title'] ?? $defaults['hero']['title'],
+                    'subtitle' => $homeContent['hero']['subtitle'] ?? $defaults['hero']['subtitle'],
+                    'description' => $homeContent['hero']['description'] ?? $defaults['hero']['description'],
+                    'background_image' => $homeContent['hero']['background_image'] ?? $defaults['hero']['background_image'],
+                    'primary_cta_label' => $homeContent['hero']['primary_cta_label'] ?? 'Join Us Sunday',
+                    'primary_cta_url' => $homeContent['hero']['primary_cta_url'] ?? route('contact'),
+                    'secondary_cta_label' => $homeContent['hero']['secondary_cta_label'] ?? 'Explore Ministries',
+                    'secondary_cta_url' => $homeContent['hero']['secondary_cta_url'] ?? route('ministries'),
+                ],
+                [
+                    'title' => 'Vibrant Ministries & Church Societies',
+                    'subtitle' => 'Grow In Faith & Fellowship',
+                    'description' => 'Discover active choir groups, Catholic youth ministry, men’s and women’s societies where everyone has a place to serve.',
+                    'background_image' => $homeContent['hero']['background_image'] ?? $defaults['hero']['background_image'],
+                    'primary_cta_label' => 'View All Ministries',
+                    'primary_cta_url' => route('ministries'),
+                    'secondary_cta_label' => 'Church Societies',
+                    'secondary_cta_url' => route('societies'),
+                ],
+                [
+                    'title' => 'Worship & Parish Life This Week',
+                    'subtitle' => 'Mass Times & Eucharistic Adoration',
+                    'description' => 'Sunday Masses at 7:00 AM & 9:30 AM. Weekly weekday liturgies, holy sacraments, and community prayer for all faithful.',
+                    'background_image' => $homeContent['hero']['background_image'] ?? $defaults['hero']['background_image'],
+                    'primary_cta_label' => 'Plan Your Visit',
+                    'primary_cta_url' => route('contact'),
+                    'secondary_cta_label' => 'Our Parish Story',
+                    'secondary_cta_url' => route('about'),
+                ],
+            ];
         }
 
         $normalizedWelcomeImage = $this->normalizeImage($sections['welcome']['image'] ?? null);

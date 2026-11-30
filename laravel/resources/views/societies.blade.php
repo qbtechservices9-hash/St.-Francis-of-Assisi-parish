@@ -14,7 +14,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       @php
         $groups = $societies->filter(fn ($entry) => ($entry->type ?? 'society') === 'group');
@@ -30,7 +30,7 @@
           </p>
         </div>
         <div class="card px-6 py-5 min-w-[220px]">
-          <p class="text-sm uppercase tracking-[0.25em] text-slate-500">Published entries</p>
+          <p class="text-sm uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Published entries</p>
           <p class="text-4xl font-semibold mt-3">{{ $societies->count() }}</p>
         </div>
       </div>
@@ -42,7 +42,7 @@
               <p class="section-kicker">Groups</p>
               <h3 class="text-2xl md:text-3xl font-semibold mt-2">Day Born Groups</h3>
             </div>
-            <span class="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
+            <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800 dark:text-slate-200">
               {{ $groups->count() }} groups
             </span>
           </div>
@@ -63,17 +63,17 @@
             <div class="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-0">
               <div class="p-8 md:p-10">
                 <div class="flex flex-wrap items-center gap-3">
-                  <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
+                  <span class="inline-flex rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800 dark:text-slate-200">
                     Day Born Group
                   </span>
                 </div>
                 <h3 class="text-3xl font-semibold mt-5">{{ $society->name }}</h3>
-                <div class="mt-6 prose prose-slate max-w-none prose-p:text-slate-600 prose-p:leading-8">
+                <div class="mt-6 prose prose-slate dark:prose-invert max-w-none prose-p:text-slate-600 dark:prose-p:text-slate-300 dark:text-slate-300 prose-p:leading-8">
                   {!! nl2br(e($society->brief_history)) !!}
                 </div>
               </div>
 
-              <div class="bg-slate-100 p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-slate-200">
+              <div class="bg-slate-100 dark:bg-slate-800/80 p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-slate-200 dark:border-slate-700">
                 @if ($coverImage)
                   <div class="rounded-[1.75rem] overflow-hidden shadow-[0_22px_45px_rgba(15,23,42,0.1)]">
                     <img
@@ -84,7 +84,7 @@
                     >
                   </div>
                 @else
-                  <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
+                  <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-100 text-5xl font-semibold">
                     {{ strtoupper(substr($society->name, 0, 1)) }}
                   </div>
                 @endif
@@ -92,7 +92,7 @@
                 @if (!empty($thumbnailImages))
                   <div class="grid grid-cols-2 gap-3 mt-4">
                     @foreach ($thumbnailImages as $image)
-                      <div class="rounded-2xl overflow-hidden bg-white shadow-sm">
+                      <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
                         <img
                           src="{{ $image }}"
                           alt="{{ $society->name }} gallery image"
@@ -121,7 +121,7 @@
               <p class="section-kicker">Societies</p>
               <h3 class="text-2xl md:text-3xl font-semibold mt-2">Parish Societies</h3>
             </div>
-            <span class="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
+            <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800 dark:text-slate-200">
               {{ $societyEntries->count() }} societies
             </span>
           </div>
@@ -142,17 +142,17 @@
                 <div class="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-0">
                   <div class="p-8 md:p-10">
                     <div class="flex flex-wrap items-center gap-3">
-                      <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
+                      <span class="inline-flex rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800 dark:text-slate-200">
                         Society
                       </span>
                     </div>
                     <h3 class="text-3xl font-semibold mt-5">{{ $society->name }}</h3>
-                    <div class="mt-6 prose prose-slate max-w-none prose-p:text-slate-600 prose-p:leading-8">
+                    <div class="mt-6 prose prose-slate dark:prose-invert max-w-none prose-p:text-slate-600 dark:prose-p:text-slate-300 dark:text-slate-300 prose-p:leading-8">
                       {!! nl2br(e($society->brief_history)) !!}
                     </div>
                   </div>
 
-                  <div class="bg-slate-100 p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-slate-200">
+                  <div class="bg-slate-100 dark:bg-slate-800/80 p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-slate-200 dark:border-slate-700">
                     @if ($coverImage)
                       <div class="rounded-[1.75rem] overflow-hidden shadow-[0_22px_45px_rgba(15,23,42,0.1)]">
                         <img
@@ -163,7 +163,7 @@
                         >
                       </div>
                     @else
-                      <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
+                      <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-100 text-5xl font-semibold">
                         {{ strtoupper(substr($society->name, 0, 1)) }}
                       </div>
                     @endif
@@ -171,7 +171,7 @@
                     @if (!empty($thumbnailImages))
                       <div class="grid grid-cols-2 gap-3 mt-4">
                         @foreach ($thumbnailImages as $image)
-                          <div class="rounded-2xl overflow-hidden bg-white shadow-sm">
+                          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
                             <img
                               src="{{ $image }}"
                               alt="{{ $society->name }} gallery image"

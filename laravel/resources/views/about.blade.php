@@ -28,7 +28,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
@@ -47,7 +47,7 @@
           @endif
         </div>
         <div class="relative">
-          <div class="absolute -top-6 -left-6 h-24 w-24 rounded-full bg-slate-200"></div>
+          <div class="absolute -top-6 -left-6 h-24 w-24 rounded-full bg-slate-200 dark:bg-slate-800"></div>
           <div class="relative h-[460px] rounded-3xl overflow-hidden shadow-[0_24px_52px_rgba(15,23,42,0.12)] media-frame">
             <img
               src="{{ $story['image'] ?? '' }}"
@@ -61,7 +61,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-[2rem] bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-6 py-10 md:px-10 md:py-12 text-white shadow-[0_24px_52px_rgba(15,23,42,0.14)]">
         <div class="max-w-3xl">
@@ -99,7 +99,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <p class="section-kicker">Purpose</p>
@@ -109,14 +109,14 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="card p-8">
           <h3 class="text-2xl mb-4">{{ $mission['title'] ?? 'Our Mission' }}</h3>
-          <p class="text-slate-600 text-lg">
+          <p class="text-slate-600 dark:text-slate-300 text-lg">
             {{ $mission['text'] ?? '' }}
           </p>
         </div>
 
         <div class="card p-8">
           <h3 class="text-2xl mb-4">{{ $vision['title'] ?? 'Our Vision' }}</h3>
-          <p class="text-slate-600 text-lg">
+          <p class="text-slate-600 dark:text-slate-300 text-lg">
             {{ $vision['text'] ?? '' }}
           </p>
         </div>
@@ -124,7 +124,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <p class="section-kicker">Our Values</p>
@@ -137,11 +137,11 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach ($values as $value)
           <div class="card p-6 text-center">
-            <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">
+            <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 flex items-center justify-center text-lg font-semibold">
               {{ strtoupper(substr($value['title'] ?? 'V', 0, 1)) }}
             </div>
             <h3 class="text-xl mb-3">{{ $value['title'] ?? '' }}</h3>
-            <p class="text-slate-600">{{ $value['text'] ?? '' }}</p>
+            <p class="text-slate-600 dark:text-slate-300">{{ $value['text'] ?? '' }}</p>
           </div>
         @endforeach
       </div>
@@ -172,7 +172,7 @@
             @if (!empty($sacramentDescription))
               <p class="text-white/80 text-sm leading-6">{{ $sacramentDescription }}</p>
             @endif
-            <div class="mt-4 text-xs uppercase tracking-[0.2em] text-amber-200">How To Receive</div>
+            <div class="mt-4 text-xs uppercase tracking-[0.2em] text-slate-300">How To Receive</div>
             <p class="text-white/70 text-sm leading-6 mt-2">
               {{ $sacramentProcess ?: 'Contact the parish office for the full process and requirements.' }}
             </p>
@@ -182,7 +182,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-8">
         <p class="section-kicker">Our Patron</p>
@@ -197,7 +197,7 @@
                 $paragraphText = '';
               }
             @endphp
-            <p class="text-slate-600 text-lg mb-4">{{ $paragraphText }}</p>
+            <p class="text-slate-600 dark:text-slate-300 text-lg mb-4">{{ $paragraphText }}</p>
           @endforeach
         @endif
       </div>

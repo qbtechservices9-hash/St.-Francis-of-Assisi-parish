@@ -14,7 +14,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
         <p class="section-kicker">Leadership Timeline</p>
@@ -27,7 +27,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
         @forelse ($chairpersons as $chairperson)
           <article class="card overflow-hidden">
-            <div class="bg-slate-100 p-6 flex items-center justify-center">
+            <div class="bg-slate-100 dark:bg-slate-800/80 p-6 flex items-center justify-center">
               @if ($chairperson->photo_url)
                 <img
                   src="{{ $chairperson->photo_url }}"
@@ -36,22 +36,22 @@
                   loading="lazy"
                 >
               @else
-                <div class="h-56 w-full max-w-[240px] rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
+                <div class="h-56 w-full max-w-[240px] rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-100 text-5xl font-semibold">
                   {{ strtoupper(substr($chairperson->name, 0, 1)) }}
                 </div>
               @endif
             </div>
 
             <div class="p-7">
-              <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
+              <span class="inline-flex rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800 dark:text-slate-200">
                 {{ $chairperson->service_period_label }}
               </span>
               <h3 class="text-2xl font-semibold mt-5">{{ $chairperson->name }}</h3>
 
               @if ($chairperson->notes)
-                <p class="text-slate-600 leading-8 mt-5">{{ $chairperson->notes }}</p>
+                <p class="text-slate-600 dark:text-slate-300 leading-8 mt-5">{{ $chairperson->notes }}</p>
               @else
-                <p class="text-slate-500 leading-8 mt-5">No additional notes have been added for this chairperson yet.</p>
+                <p class="text-slate-500 dark:text-slate-400 leading-8 mt-5">No additional notes have been added for this chairperson yet.</p>
               @endif
             </div>
           </article>

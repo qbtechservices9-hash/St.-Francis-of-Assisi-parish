@@ -43,7 +43,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-slate-50">
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-[1.35fr,0.65fr] gap-8 items-start">
         <div class="space-y-8">
@@ -94,7 +94,7 @@
           <div class="surface-soft p-6">
             <p class="section-kicker">Key Verses</p>
             @if ($sermon->verses && count($sermon->verses))
-              <ul class="mt-4 space-y-4 text-sm text-slate-600">
+              <ul class="mt-4 space-y-4 text-sm text-slate-600 dark:text-slate-300">
                 @foreach ($sermon->verses as $verse)
                   <li>
                     @php
@@ -102,7 +102,7 @@
                       $text = is_array($verse) ? ($verse['text'] ?? '') : '';
                     @endphp
                     @if (!empty($reference))
-                      <p class="font-semibold text-slate-900">{{ $reference }}</p>
+                      <p class="font-semibold text-slate-900 dark:text-white">{{ $reference }}</p>
                     @endif
                     @if (!empty($text))
                       <p class="mt-1">{{ $text }}</p>
@@ -111,7 +111,7 @@
                 @endforeach
               </ul>
             @else
-              <p class="text-sm text-slate-600 mt-4">Key verses will be added soon.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-4">Key verses will be added soon.</p>
             @endif
           </div>
 
@@ -119,7 +119,7 @@
             <div class="surface-soft p-6">
               <p class="section-kicker">Notes</p>
               <h3 class="text-xl font-semibold mt-3">Download Sermon Notes</h3>
-              <p class="text-sm text-slate-600 mt-3">Access the full sermon notes for deeper study.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Access the full sermon notes for deeper study.</p>
               <a href="{{ $sermon->notes_url }}" target="_blank" rel="noopener" class="btn btn-primary mt-5">
                 Download Notes
               </a>

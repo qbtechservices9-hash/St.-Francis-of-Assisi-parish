@@ -49,29 +49,33 @@
 
 @layer components {
   .section-kicker {
-    @apply uppercase tracking-[0.35em] text-xs font-semibold text-slate-500;
+    @apply uppercase tracking-[0.35em] text-xs font-semibold text-slate-500 dark:text-slate-400;
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-slate-900;
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-slate-900 dark:text-white;
   }
 
   .section-lead {
-    @apply text-base md:text-lg text-slate-600;
+    @apply text-base md:text-lg text-slate-600 dark:text-slate-300;
   }
 
   .card {
-    @apply rounded-3xl border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.06)] transition-all;
+    @apply rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_12px_32px_rgba(15,23,42,0.06)] dark:shadow-none transition-all;
     background-image: linear-gradient(180deg, #FFFFFF, #F8FAFC);
   }
 
+  .dark .card {
+    background-image: linear-gradient(180deg, #1E293B, #0F172A);
+  }
+
   .card:hover {
-    @apply shadow-[0_20px_40px_rgba(15,23,42,0.1)] border-slate-300;
+    @apply shadow-[0_20px_40px_rgba(15,23,42,0.1)] border-slate-300 dark:border-slate-700;
     transform: translateY(-4px);
   }
 
   .glass {
-    @apply rounded-3xl border border-white/70 bg-white/55 backdrop-blur-md shadow-[0_16px_40px_rgba(15,23,42,0.08)];
+    @apply rounded-3xl border border-white/70 dark:border-white/10 bg-white/55 dark:bg-slate-900/55 backdrop-blur-md shadow-[0_16px_40px_rgba(15,23,42,0.08)];
   }
 
   .btn {
@@ -80,7 +84,7 @@
   }
 
   .btn-primary {
-    @apply text-white shadow-[0_10px_20px_rgba(15,23,42,0.25)] bg-slate-900 hover:bg-slate-800;
+    @apply text-white shadow-[0_10px_20px_rgba(15,23,42,0.25)] bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100;
   }
 
   .btn-primary:hover {
@@ -94,11 +98,11 @@
   }
 
   .btn-soft {
-    @apply bg-slate-100 text-slate-800 hover:bg-slate-200;
+    @apply bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700;
   }
 
   .topbar-link {
-    @apply transition-colors hover:text-slate-900;
+    @apply transition-colors hover:text-slate-900 dark:hover:text-white;
   }
 
   .topbar-live {
@@ -106,24 +110,24 @@
   }
 
   .topbar-social {
-    @apply inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-slate-200 bg-white/80 px-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-slate-700 transition hover:border-slate-400 hover:text-slate-900;
+    @apply inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800 px-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-slate-700 dark:text-slate-200 transition hover:border-slate-400 hover:text-slate-900 dark:hover:text-white;
   }
 
   .pill {
-    @apply inline-flex items-center rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-sm text-slate-700 transition;
+    @apply inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800 px-4 py-2 text-sm text-slate-700 dark:text-slate-200 transition;
     transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
 
   .pill:hover {
-    @apply border-slate-400 text-slate-900;
+    @apply border-slate-400 dark:border-slate-500 text-slate-900 dark:text-white;
   }
 
   .input {
-    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200;
+    @apply w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm text-slate-800 dark:text-slate-100 shadow-sm transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200 dark:focus:ring-slate-700;
   }
 
   .surface-soft {
-    @apply rounded-3xl border border-slate-200/90 bg-white/95 shadow-[0_12px_28px_rgba(15,23,42,0.05)];
+    @apply rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-[0_12px_28px_rgba(15,23,42,0.05)] dark:shadow-none;
   }
 
   .media-frame {
@@ -140,11 +144,11 @@
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 font-semibold text-amber-700 transition-colors;
+    @apply inline-flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-200 transition-colors;
   }
 
   .link-arrow:hover {
-    @apply text-amber-800;
+    @apply text-slate-900 dark:text-white;
   }
 
   .link-arrow span {
@@ -166,7 +170,7 @@
   .hero-copy-card-spotlight {
     background-image:
       linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05)),
-      radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 34%);
+      radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 34%);
   }
 
   .hero-kicker-row {
@@ -466,46 +470,52 @@
   }
 
   .hero-aside-card {
-    @apply rounded-[2rem] border border-slate-200/80 bg-white/95 p-6 sm:p-7 shadow-[0_24px_54px_rgba(15,23,42,0.12)];
+    @apply rounded-[2rem] border border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 p-6 sm:p-7 shadow-[0_24px_54px_rgba(15,23,42,0.12)] dark:shadow-none;
     background-image:
       linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95)),
       radial-gradient(circle at top right, rgba(148, 163, 184, 0.12), transparent 32%);
   }
 
+  .dark .hero-aside-card {
+    background-image:
+      linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.95)),
+      radial-gradient(circle at top right, rgba(148, 163, 184, 0.08), transparent 32%);
+  }
+
   .hero-aside-badge {
-    @apply shrink-0 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-slate-700;
+    @apply shrink-0 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-slate-700 dark:text-slate-200;
   }
 
   .hero-aside-heading {
-    @apply text-[1.65rem] leading-[1.15] font-semibold text-slate-900;
+    @apply text-[1.65rem] leading-[1.15] font-semibold text-slate-900 dark:text-white;
   }
 
   .hero-aside-highlight {
-    @apply mt-6 rounded-[1.6rem] border border-slate-200 bg-white/95 px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.06)];
+    @apply mt-6 rounded-[1.6rem] border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-800/95 px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.06)] dark:shadow-none;
   }
 
   .hero-aside-label {
-    @apply text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-slate-500;
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400;
   }
 
   .hero-aside-value {
-    @apply mt-2 text-xl font-semibold text-slate-900;
+    @apply mt-2 text-xl font-semibold text-slate-900 dark:text-white;
   }
 
   .hero-aside-meta {
-    @apply mt-1 text-sm text-slate-600;
+    @apply mt-1 text-sm text-slate-600 dark:text-slate-300;
   }
 
   .hero-aside-scripture {
-    @apply mt-5 rounded-[1.5rem] border border-slate-200 bg-slate-50 px-5 py-4;
+    @apply mt-5 rounded-[1.5rem] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 px-5 py-4;
   }
 
   .hero-aside-scripture-text {
-    @apply mt-3 text-sm leading-7 text-slate-700;
+    @apply mt-3 text-sm leading-7 text-slate-700 dark:text-slate-200;
   }
 
   .hero-aside-scripture-ref {
-    @apply mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500;
+    @apply mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400;
   }
 
   .hero-aside-stat-grid {
@@ -516,15 +526,15 @@
   }
 
   .hero-aside-stat {
-    @apply rounded-[1.35rem] border border-slate-200 bg-white/80 px-3 py-3 text-center;
+    @apply rounded-[1.35rem] border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-800/80 px-3 py-3 text-center;
   }
 
   .hero-aside-stat-value {
-    @apply text-lg font-semibold text-slate-900;
+    @apply text-lg font-semibold text-slate-900 dark:text-white;
   }
 
   .hero-aside-stat-label {
-    @apply mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate-500;
+    @apply mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400;
   }
 
   .hero-aside-list {
@@ -532,50 +542,50 @@
   }
 
   .hero-aside-list-item {
-    @apply flex items-start justify-between gap-3 rounded-[1.35rem] border border-slate-200 bg-white/80 px-4 py-3;
+    @apply flex items-start justify-between gap-3 rounded-[1.35rem] border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-800/80 px-4 py-3;
   }
 
   .hero-aside-list-title {
-    @apply text-sm font-semibold text-slate-900;
+    @apply text-sm font-semibold text-slate-900 dark:text-white;
   }
 
   .hero-aside-list-meta {
-    @apply mt-1 text-sm text-slate-600;
+    @apply mt-1 text-sm text-slate-600 dark:text-slate-300;
   }
 
   .hero-aside-list-tag {
-    @apply rounded-full bg-slate-100 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-slate-600;
+    @apply rounded-full bg-slate-100 dark:bg-slate-700 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-slate-200;
   }
 
   .hero-aside-event {
-    @apply mt-5 rounded-[1.5rem] border border-slate-200 bg-white px-5 py-4;
+    @apply mt-5 rounded-[1.5rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 px-5 py-4;
   }
 
   .hero-aside-event-title {
-    @apply mt-3 text-base font-semibold text-slate-900;
+    @apply mt-3 text-base font-semibold text-slate-900 dark:text-white;
   }
 
   .home-landing-band {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    @apply rounded-[2rem] border border-slate-200 bg-white/95 p-4 shadow-[0_22px_50px_rgba(15,23,42,0.1)] backdrop-blur-md;
+    @apply rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 p-4 shadow-[0_22px_50px_rgba(15,23,42,0.1)] dark:shadow-none backdrop-blur-md;
   }
 
   .home-landing-band-item {
-    @apply rounded-[1.5rem] border border-slate-100 bg-white px-5 py-5;
+    @apply rounded-[1.5rem] border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-800/80 px-5 py-5;
   }
 
   .home-landing-band-label {
-    @apply text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-slate-500;
+    @apply text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400;
   }
 
   .home-landing-band-value {
-    @apply mt-3 text-lg font-semibold text-slate-900;
+    @apply mt-3 text-lg font-semibold text-slate-900 dark:text-white;
   }
 
   .home-landing-band-meta {
-    @apply mt-2 text-sm leading-6 text-slate-600;
+    @apply mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300;
   }
 
   .hero-delay-1 {
@@ -805,6 +815,10 @@
     transition: opacity 0.4s ease, visibility 0.4s ease;
   }
 
+  html.dark .site-preloader {
+    background: #020617;
+  }
+
   .site-preloader.is-hidden {
     opacity: 0;
     visibility: hidden;
@@ -822,12 +836,22 @@
     box-shadow: 0 24px 40px rgba(15, 23, 42, 0.08);
   }
 
+  html.dark .preloader-card {
+    background: #0F172A;
+    border-color: #1E293B;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.4);
+  }
+
   .preloader-logo {
     width: 64px;
     height: 64px;
     border-radius: 999px;
     border: 2px solid #CBD5E1;
     object-fit: cover;
+  }
+
+  html.dark .preloader-logo {
+    border-color: #334155;
   }
 
   .preloader-spinner {
@@ -839,9 +863,18 @@
     animation: spin 0.8s linear infinite;
   }
 
+  html.dark .preloader-spinner {
+    border-color: rgba(148, 163, 184, 0.2);
+    border-top-color: #E2E8F0;
+  }
+
   .preloader-text {
     font-size: 0.95rem;
     color: #64748B;
+  }
+
+  html.dark .preloader-text {
+    color: #94A3B8;
   }
 
   .skip-link {
@@ -850,7 +883,7 @@
     top: -100%;
     z-index: 100;
     border-radius: 999px;
-    background: #7a3326;
+    background: #1E293B;
     color: #fff;
     padding: 0.6rem 1rem;
     font-weight: 600;
