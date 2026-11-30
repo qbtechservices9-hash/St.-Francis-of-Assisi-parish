@@ -8,10 +8,10 @@
 @endphp
 
   <section class="relative overflow-hidden hero-3d">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#6B2C2C] via-[#8C6A5D] to-[#6B2C2C]"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.2),_transparent_58%)]"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Calendar</p>
+      <p class="section-kicker text-slate-300">Calendar</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">Events &amp; Worship</h1>
       <p class="text-lg text-white/75 mt-4">Join us for worship, fellowship, and service.</p>
       <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.2em] uppercase">
@@ -31,7 +31,7 @@
             @endphp
             <a
               href="{{ route('events', ['category' => $cat]) }}"
-              class="pill {{ $isActive ? 'bg-[#6B2C2C] text-white border-[#6B2C2C]' : '' }}"
+              class="pill {{ $isActive ? 'bg-slate-900 text-white border-slate-900' : '' }}"
             >
               {{ ucfirst($label) }}
             </a>
@@ -41,7 +41,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-[#F1EEE9]">
+  <section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 event-scroll">
         @forelse ($events as $event)
@@ -62,7 +62,7 @@
             @endif
             <div class="p-6">
               <div class="flex items-start gap-4">
-                <div class="flex-shrink-0 rounded-2xl bg-amber-100 px-4 py-3 text-center text-amber-700 min-w-[76px]">
+                <div class="flex-shrink-0 rounded-2xl bg-slate-100 border border-slate-200 px-4 py-3 text-center text-slate-800 min-w-[76px]">
                   <div class="text-xs uppercase tracking-widest">{{ $date->format('M') }}</div>
                   <div class="text-2xl font-semibold leading-none mt-1">{{ $date->format('d') }}</div>
                 </div>
@@ -75,7 +75,7 @@
                         {{ $event->category }}
                       </span>
                       @if ($event->is_featured)
-                        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs text-amber-700">
+                        <span class="rounded-full bg-slate-200 px-3 py-1 text-xs text-slate-800 font-medium">
                           Featured
                         </span>
                       @endif
@@ -85,15 +85,15 @@
                   <p class="text-slate-600 mt-3">{{ $event->description }}</p>
 
                   <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-                    <div class="rounded-xl bg-white px-3 py-2 text-slate-600 border border-[#eadcc9]">
-                      <span class="font-semibold text-[#2b1a12]">Time:</span> {{ $time->format('g:i A') }}
+                    <div class="rounded-xl bg-white px-3 py-2 text-slate-600 border border-slate-200">
+                      <span class="font-semibold text-slate-900">Time:</span> {{ $time->format('g:i A') }}
                     </div>
-                    <div class="rounded-xl bg-white px-3 py-2 text-slate-600 border border-[#eadcc9]">
-                      <span class="font-semibold text-[#2b1a12]">Location:</span> {{ $event->location }}
+                    <div class="rounded-xl bg-white px-3 py-2 text-slate-600 border border-slate-200">
+                      <span class="font-semibold text-slate-900">Location:</span> {{ $event->location }}
                     </div>
                   </div>
                   @if ($event->recurring)
-                    <p class="mt-3 text-sm font-semibold text-amber-700">{{ $event->recurring }}</p>
+                    <p class="mt-3 text-sm font-semibold text-slate-700">{{ $event->recurring }}</p>
                   @endif
                 </div>
               </div>
@@ -102,7 +102,7 @@
         @empty
           <div class="col-span-full">
             <div class="surface-soft p-10 text-center">
-              <h3 class="text-2xl font-semibold text-[#2b1a12]">No Events Found</h3>
+              <h3 class="text-2xl font-semibold text-slate-900">No Events Found</h3>
               <p class="text-slate-600 mt-3">No events are currently available in this category. Try another category.</p>
               <a href="{{ route('events') }}" class="btn btn-soft mt-6">View All Events</a>
             </div>

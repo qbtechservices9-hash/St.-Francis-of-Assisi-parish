@@ -19,10 +19,10 @@
         alt="Church Interior"
         class="w-full h-full object-cover"
       >
-    <div class="absolute inset-0 bg-gradient-to-b from-[#6B2C2C]/92 via-[#8C6A5D]/78 to-[#6B2C2C]/46"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-800/80 to-slate-900/60"></div>
     </div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Our Story</p>
+      <p class="section-kicker text-slate-300">Our Story</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">{{ $hero['title'] ?? 'About Us' }}</h1>
       <p class="text-lg text-white/70 mt-4">{{ $hero['subtitle'] ?? '' }}</p>
     </div>
@@ -47,8 +47,8 @@
           @endif
         </div>
         <div class="relative">
-          <div class="absolute -top-6 -left-6 h-24 w-24 rounded-full bg-amber-100"></div>
-          <div class="relative h-[460px] rounded-3xl overflow-hidden shadow-[0_24px_52px_rgba(45,25,14,0.2)] media-frame">
+          <div class="absolute -top-6 -left-6 h-24 w-24 rounded-full bg-slate-200"></div>
+          <div class="relative h-[460px] rounded-3xl overflow-hidden shadow-[0_24px_52px_rgba(15,23,42,0.12)] media-frame">
             <img
               src="{{ $story['image'] ?? '' }}"
               alt="Our Story"
@@ -61,11 +61,11 @@
     </div>
   </section>
 
-  <section class="py-20 bg-[#F1EEE9]">
+  <section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-[2rem] bg-gradient-to-r from-[#6B2C2C] via-[#8C6A5D] to-[#6B2C2C] px-6 py-10 md:px-10 md:py-12 text-white shadow-[0_24px_52px_rgba(45,25,14,0.22)]">
+      <div class="rounded-[2rem] bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-6 py-10 md:px-10 md:py-12 text-white shadow-[0_24px_52px_rgba(15,23,42,0.14)]">
         <div class="max-w-3xl">
-          <p class="section-kicker text-amber-300">Church History</p>
+          <p class="section-kicker text-slate-300">Church History</p>
           <h2 class="text-3xl md:text-4xl font-semibold mt-3">Explore the people and societies behind our parish story</h2>
           <p class="text-white/75 text-lg mt-4">
             Continue from our parish history into dedicated archive pages covering church societies, friars who served, and Parish Pastoral Council chairpersons.
@@ -76,19 +76,19 @@
           @foreach ($historyArchives as $archive)
             <a
               href="{{ $archive['href'] }}"
-              class="glass block rounded-[1.75rem] border border-white/15 p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-300/60"
+              class="glass block rounded-[1.75rem] border border-white/15 p-6 transition duration-300 hover:-translate-y-1 hover:border-slate-400"
             >
               <div class="flex items-start justify-between gap-4">
                 <div>
-                  <p class="text-xs uppercase tracking-[0.3em] text-amber-200">Archive</p>
+                  <p class="text-xs uppercase tracking-[0.3em] text-slate-300">Archive</p>
                   <h3 class="text-2xl font-semibold mt-3">{{ $archive['title'] }}</h3>
                 </div>
-                <span class="inline-flex min-w-16 items-center justify-center rounded-full bg-white/10 px-3 py-2 text-sm font-semibold text-amber-100">
+                <span class="inline-flex min-w-16 items-center justify-center rounded-full bg-white/10 px-3 py-2 text-sm font-semibold text-slate-200">
                   {{ $archive['count'] }} entries
                 </span>
               </div>
               <p class="text-white/75 mt-4">{{ $archive['description'] }}</p>
-              <span class="inline-flex items-center gap-2 text-amber-200 font-semibold mt-6">
+              <span class="inline-flex items-center gap-2 text-white hover:text-slate-200 font-semibold mt-6">
                 {{ $archive['cta'] }}
                 <span aria-hidden="true">&rarr;</span>
               </span>
@@ -99,7 +99,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-[#F1EEE9]">
+  <section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
         <p class="section-kicker">Purpose</p>
@@ -137,7 +137,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach ($values as $value)
           <div class="card p-6 text-center">
-            <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-semibold">
+            <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">
               {{ strtoupper(substr($value['title'] ?? 'V', 0, 1)) }}
             </div>
             <h3 class="text-xl mb-3">{{ $value['title'] ?? '' }}</h3>
@@ -148,10 +148,10 @@
     </div>
   </section>
 
-  <section class="py-20 bg-gradient-to-r from-[#6B2C2C] via-[#8C6A5D] to-[#6B2C2C] text-white">
+  <section class="py-20 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <p class="section-kicker text-amber-300">Sacraments</p>
+        <p class="section-kicker text-slate-300">Sacraments</p>
         <h2 class="text-3xl md:text-4xl font-semibold mt-3">{{ $sacraments['title'] ?? 'Sacraments' }}</h2>
         <p class="text-white/70 text-lg max-w-2xl mx-auto mt-4">
           {{ $sacraments['subtitle'] ?? '' }}

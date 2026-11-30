@@ -8,10 +8,10 @@
 @endphp
 
   <section class="relative overflow-hidden hero-3d">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#6B2C2C] via-[#8C6A5D] to-[#6B2C2C]"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.2),_transparent_58%)]"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Gallery</p>
+      <p class="section-kicker text-slate-300">Gallery</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">Photo &amp; Video Gallery</h1>
       <p class="text-lg text-white/75 mt-4">Moments of faith, love, and community life.</p>
       <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.2em] uppercase">
@@ -31,7 +31,7 @@
             @endphp
             <a
               href="{{ route('gallery', ['category' => $cat]) }}"
-              class="pill {{ $isActive ? 'bg-[#6B2C2C] text-white border-[#6B2C2C]' : '' }}"
+              class="pill {{ $isActive ? 'bg-slate-900 text-white border-slate-900' : '' }}"
             >
               {{ $label }}
             </a>
@@ -41,7 +41,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-[#F1EEE9]">
+  <section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 gallery-masonry">
         @forelse ($galleryItems as $item)
@@ -100,7 +100,7 @@
                     </span>
                   </div>
                 </button>
-                <div class="absolute top-3 right-3 rounded-full bg-amber-600 text-white px-3 py-1 text-[0.68rem] font-semibold tracking-wider uppercase">
+                <div class="absolute top-3 right-3 rounded-full bg-slate-900 text-white px-3 py-1 text-[0.68rem] font-semibold tracking-wider uppercase">
                   Video
                 </div>
               @else
@@ -124,7 +124,7 @@
             </div>
 
             <div class="p-4">
-              <h3 class="text-lg mb-1 group-hover:text-amber-700 transition-colors">{{ $item->title }}</h3>
+              <h3 class="text-lg mb-1 group-hover:text-slate-900 transition-colors">{{ $item->title }}</h3>
               @if ($item->description)
                 <p class="text-sm text-slate-600">{{ $item->description }}</p>
               @endif
@@ -137,7 +137,7 @@
                 </span>
               </div>
               @if ($item->type === 'video' && !$isEmbed && !$isPlayable)
-                <a href="{{ $item->media_url ?? $item->url }}" class="inline-block mt-3 text-sm text-amber-700 hover:text-amber-800" target="_blank" rel="noopener">
+                <a href="{{ $item->media_url ?? $item->url }}" class="inline-block mt-3 text-sm text-slate-700 hover:text-slate-900" target="_blank" rel="noopener">
                   Open video
                 </a>
               @endif
@@ -146,7 +146,7 @@
         @empty
           <div class="col-span-full">
             <div class="surface-soft p-10 text-center">
-              <h3 class="text-2xl font-semibold text-[#2b1a12]">No Media Found</h3>
+              <h3 class="text-2xl font-semibold text-slate-900">No Media Found</h3>
               <p class="text-slate-600 mt-3">No gallery items are available in this category yet.</p>
               <a href="{{ route('gallery') }}" class="btn btn-soft mt-6">View All Media</a>
             </div>

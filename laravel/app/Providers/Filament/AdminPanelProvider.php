@@ -42,8 +42,8 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2.25rem')
             ->favicon(fn () => $this->resolveLogoUrl())
             ->colors([
-                'primary' => Color::hex('#6B2C2C'),
-                'amber' => Color::hex('#D4AF37'),
+                'primary' => Color::hex('#334155'),
+                'amber' => Color::hex('#64748B'),
                 'gray' => Color::Zinc,
             ])
             ->font('Source Sans 3')

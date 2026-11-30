@@ -2,19 +2,19 @@
 
 /* Filament admin theme overrides - clean light SaaS */
 :root {
-  --admin-bg: #FAF8F5;
+  --admin-bg: #F8FAFC;
   --admin-panel: #ffffff;
-  --admin-border: #E8E0D5;
-  --admin-muted: #786C65;
-  --admin-shadow: 0 14px 34px rgba(107, 44, 44, 0.06);
+  --admin-border: #E2E8F0;
+  --admin-muted: #64748B;
+  --admin-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
 
-  --admin-sidebar: #1F1512;
-  --admin-sidebar-border: #2B1D19;
-  --admin-sidebar-text: #EDE4DB;
-  --admin-sidebar-muted: #A89B91;
-  --admin-sidebar-hover: rgba(212, 175, 55, 0.15);
-  --admin-sidebar-active: rgba(107, 44, 44, 0.7);
-  --admin-sidebar-accent: #D4AF37;
+  --admin-sidebar: #0F172A;
+  --admin-sidebar-border: #1E293B;
+  --admin-sidebar-text: #F1F5F9;
+  --admin-sidebar-muted: #94A3B8;
+  --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --admin-sidebar-active: rgba(51, 65, 85, 0.8);
+  --admin-sidebar-accent: #94A3B8;
 }
 
 .fi-body {

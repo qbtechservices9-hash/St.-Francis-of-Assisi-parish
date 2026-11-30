@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
-  <body class="min-h-screen site-3d flex flex-col bg-[#F8F6F3] text-[#333333] antialiased" data-animate="@yield('page_animate', 'true')">
+  <body class="min-h-screen site-3d flex flex-col bg-white text-slate-800 antialiased" data-animate="@yield('page_animate', 'true')">
     <div class="site-preloader" data-preloader aria-hidden="true">
       <div class="preloader-card">
         <img src="{{ $siteLogoUrl ?? asset('images/logo.jpg') }}" alt="Church logo" class="preloader-logo">

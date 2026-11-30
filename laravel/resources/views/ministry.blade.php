@@ -29,10 +29,10 @@
   <section class="relative overflow-hidden hero-3d">
     <div class="absolute inset-0">
       <img src="{{ $coverUrl }}" alt="{{ $ministry->name }}" class="w-full h-full object-cover">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#6B2C2C]/92 via-[#8C6A5D]/78 to-[#6B2C2C]/45"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-800/80 to-slate-900/60"></div>
     </div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Ministry</p>
+      <p class="section-kicker text-slate-300">Ministry</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">{{ $ministry->name }}</h1>
       @if ($ministry->summary)
         <p class="text-lg text-white/80 mt-4 max-w-3xl mx-auto">{{ $ministry->summary }}</p>
@@ -54,7 +54,7 @@
           <h2 class="text-3xl font-semibold mt-3">{{ $ministry->name }}</h2>
           <p class="text-slate-600 text-lg mt-5">{{ $ministry->description }}</p>
           @if ($ministry->details)
-            <div class="mt-6 prose max-w-none text-slate-600 prose-headings:text-[#2b1a12]">
+            <div class="mt-6 prose max-w-none text-slate-600 prose-headings:text-slate-900">
               {!! nl2br(e($ministry->details)) !!}
             </div>
           @endif
@@ -65,19 +65,19 @@
             <h3 class="text-xl font-semibold mb-4">Contact & Schedule</h3>
             <div class="space-y-4 text-sm text-slate-700">
               <div>
-                <p class="text-xs uppercase tracking-[0.15em] text-[#8b6a58]">Email</p>
-                <a class="text-amber-700 font-semibold" href="mailto:{{ $ministry->contact_email }}">{{ $ministry->contact_email }}</a>
+                <p class="text-xs uppercase tracking-[0.15em] text-slate-500">Email</p>
+                <a class="text-slate-800 font-semibold hover:text-slate-900" href="mailto:{{ $ministry->contact_email }}">{{ $ministry->contact_email }}</a>
               </div>
               @if ($ministry->contact_phone)
                 <div>
-                  <p class="text-xs uppercase tracking-[0.15em] text-[#8b6a58]">Phone</p>
-                  <a class="text-amber-700 font-semibold" href="tel:{{ $ministry->contact_phone }}">{{ $ministry->contact_phone }}</a>
+                  <p class="text-xs uppercase tracking-[0.15em] text-slate-500">Phone</p>
+                  <a class="text-slate-800 font-semibold hover:text-slate-900" href="tel:{{ $ministry->contact_phone }}">{{ $ministry->contact_phone }}</a>
                 </div>
               @endif
               @if ($ministry->meeting_time)
                 <div>
-                  <p class="text-xs uppercase tracking-[0.15em] text-[#8b6a58]">Meeting Time</p>
-                  <p class="font-semibold text-[#2b1a12]">{{ $ministry->meeting_time }}</p>
+                  <p class="text-xs uppercase tracking-[0.15em] text-slate-500">Meeting Time</p>
+                  <p class="font-semibold text-slate-900">{{ $ministry->meeting_time }}</p>
                 </div>
               @endif
             </div>
@@ -95,7 +95,7 @@
   </section>
 
   @if (!empty($mediaItems))
-    <section class="py-20 bg-[#F1EEE9]">
+    <section class="py-20 bg-slate-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
           <p class="section-kicker">Gallery</p>

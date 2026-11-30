@@ -4,9 +4,9 @@
 
 @section('content')
   <section class="relative overflow-hidden hero-3d">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.14),_transparent_35%),linear-gradient(135deg,#6B2C2C,#8C6A5D_50%,#6B2C2C)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.15),_transparent_35%),linear-gradient(135deg,#0f172a,#1e293b_50%,#0f172a)]"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Church History</p>
+      <p class="section-kicker text-slate-300">Church History</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">Friars Who Served the Church</h1>
       <p class="text-lg text-white/75 mt-4 max-w-3xl mx-auto">
         A historical roll of the friars who served this parish from the beginning to the present, together with their years of service and collaborators.
@@ -14,7 +14,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-[#fbf6ed]">
+  <section class="py-20 bg-slate-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
         <p class="section-kicker">Service Timeline</p>
@@ -24,22 +24,22 @@
         </p>
       </div>
 
-      <div class="relative space-y-8 before:absolute before:left-7 before:top-0 before:h-full before:w-px before:bg-amber-200/80 md:before:left-[6.55rem]">
+      <div class="relative space-y-8 before:absolute before:left-7 before:top-0 before:h-full before:w-px before:bg-slate-200 md:before:left-[6.55rem]">
         @forelse ($friars as $friar)
           <article class="relative pl-16 md:pl-32">
-            <div class="absolute left-4 top-10 h-7 w-7 rounded-full border-4 border-[#fbf6ed] bg-[#6B2C2C] shadow md:left-[5.7rem]"></div>
+            <div class="absolute left-4 top-10 h-7 w-7 rounded-full border-4 border-slate-50 bg-slate-900 shadow md:left-[5.7rem]"></div>
             <div class="card overflow-hidden">
               <div class="grid grid-cols-1 md:grid-cols-[220px_1fr]">
-                <div class="bg-[#F1EEE9] p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-amber-100/70">
+                <div class="bg-slate-100 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-200">
                   @if ($friar->photo_url)
                     <img
                       src="{{ $friar->photo_url }}"
                       alt="{{ $friar->name }}"
-                      class="h-48 w-48 rounded-[1.75rem] object-cover shadow-[0_18px_35px_rgba(45,25,14,0.14)]"
+                      class="h-48 w-48 rounded-[1.75rem] object-cover shadow-[0_18px_35px_rgba(15,23,42,0.1)]"
                       loading="lazy"
                     >
                   @else
-                    <div class="h-48 w-48 rounded-[1.75rem] bg-gradient-to-br from-amber-100 to-[#ead7bf] flex items-center justify-center text-[#6B2C2C] text-5xl font-semibold">
+                    <div class="h-48 w-48 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
                       {{ strtoupper(substr($friar->name, 0, 1)) }}
                     </div>
                   @endif
@@ -47,7 +47,7 @@
 
                 <div class="p-8">
                   <div class="flex flex-wrap items-center gap-3">
-                    <span class="inline-flex rounded-full bg-amber-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#6B2C2C]">
+                    <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
                       {{ $friar->service_period_label }}
                     </span>
                   </div>
@@ -55,10 +55,10 @@
 
                   @if (!empty($friar->collaborators))
                     <div class="mt-6">
-                      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#9b6d4b]">Collaborators</p>
+                      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">Collaborators</p>
                       <div class="flex flex-wrap gap-2 mt-3">
                         @foreach ($friar->collaborators as $collaborator)
-                          <span class="inline-flex rounded-full border border-amber-200 bg-white px-4 py-2 text-sm text-slate-600">
+                          <span class="inline-flex rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600">
                             {{ $collaborator }}
                           </span>
                         @endforeach

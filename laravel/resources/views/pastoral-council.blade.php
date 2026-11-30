@@ -4,9 +4,9 @@
 
 @section('content')
   <section class="relative overflow-hidden hero-3d">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.12),_transparent_34%),linear-gradient(135deg,#6B2C2C,#8C6A5D_52%,#6B2C2C)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.15),_transparent_34%),linear-gradient(135deg,#0f172a,#1e293b_52%,#0f172a)]"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Church Leadership</p>
+      <p class="section-kicker text-slate-300">Church Leadership</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">Parish Pastoral Council Chairpersons</h1>
       <p class="text-lg text-white/75 mt-4 max-w-3xl mx-auto">
         A record of all Parish Pastoral Council chairpersons, with their years of service and key notes preserved by the parish administration.
@@ -27,23 +27,23 @@
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
         @forelse ($chairpersons as $chairperson)
           <article class="card overflow-hidden">
-            <div class="bg-[#F1EEE9] p-6 flex items-center justify-center">
+            <div class="bg-slate-100 p-6 flex items-center justify-center">
               @if ($chairperson->photo_url)
                 <img
                   src="{{ $chairperson->photo_url }}"
                   alt="{{ $chairperson->name }}"
-                  class="h-56 w-full max-w-[240px] rounded-[1.75rem] object-cover shadow-[0_18px_35px_rgba(45,25,14,0.14)]"
+                  class="h-56 w-full max-w-[240px] rounded-[1.75rem] object-cover shadow-[0_18px_35px_rgba(15,23,42,0.1)]"
                   loading="lazy"
                 >
               @else
-                <div class="h-56 w-full max-w-[240px] rounded-[1.75rem] bg-gradient-to-br from-amber-100 to-[#ead7bf] flex items-center justify-center text-[#6B2C2C] text-5xl font-semibold">
+                <div class="h-56 w-full max-w-[240px] rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
                   {{ strtoupper(substr($chairperson->name, 0, 1)) }}
                 </div>
               @endif
             </div>
 
             <div class="p-7">
-              <span class="inline-flex rounded-full bg-amber-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#6B2C2C]">
+              <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
                 {{ $chairperson->service_period_label }}
               </span>
               <h3 class="text-2xl font-semibold mt-5">{{ $chairperson->name }}</h3>

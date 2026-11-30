@@ -607,7 +607,7 @@
   }
 
   .lightbox-backdrop {
-    @apply absolute inset-0 bg-[#2b1a12]/80 backdrop-blur-sm;
+    @apply absolute inset-0 bg-slate-950/80 backdrop-blur-sm;
   }
 
   .lightbox-panel {

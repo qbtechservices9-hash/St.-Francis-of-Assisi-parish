@@ -2,11 +2,11 @@
     <x-filament::section class="dashboard-card">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div class="flex items-center gap-4">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 border border-slate-200 text-slate-800">
                     <x-filament::icon icon="heroicon-o-shield-check" class="h-5 w-5" />
                 </div>
                 <div>
-                    <p class="text-xs uppercase tracking-[0.18em] text-amber-600/80">Admin Dashboard</p>
+                    <p class="text-xs uppercase tracking-[0.18em] text-slate-500">Admin Dashboard</p>
                     <h2 class="text-xl font-semibold text-slate-900">Welcome back, {{ $userName }}</h2>
                     <p class="text-sm text-slate-500">Manage the St. Francis Of Assisi Church website.</p>
                 </div>

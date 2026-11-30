@@ -169,9 +169,18 @@
                       <p class="text-lg text-white/75 mt-6 max-w-2xl">{{ \Illuminate\Support\Str::limit($slide['description'], 180) }}</p>
                     @endif
 
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                      <a href="{{ $primaryCtaUrl }}" class="btn btn-primary">
+                        {{ $slide['primary_cta_label'] ?? 'Learn More' }}
+                      </a>
+                      <a href="{{ $secondaryCtaUrl }}" class="btn btn-secondary">
+                        {{ $slide['secondary_cta_label'] ?? 'Visit Us' }}
+                      </a>
+                    </div>
+
                     <div class="hero-quick-grid mt-8">
                       <article class="hero-quick-card">
-                        <p class="hero-quick-label">Sunday worship</p>
+                        <p class="hero-quick-label">Sunday Worship</p>
                         <p class="hero-quick-value">
                           {{ $primaryService?->time ?? ($siteSettings['service_sunday'] ?? '7:00 AM & 9:30 AM') }}
                         </p>
@@ -181,29 +190,20 @@
                       </article>
 
                       <article class="hero-quick-card">
-                        <p class="hero-quick-label">Next gathering</p>
+                        <p class="hero-quick-label">Parish Location</p>
                         <p class="hero-quick-value">
-                          {{ $nextEvent ? \Illuminate\Support\Carbon::parse($nextEvent->date)->format('M d') : 'Parish calendar' }}
+                          {{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}
                         </p>
                         <p class="hero-quick-meta">
-                          {{ $nextEvent?->title ?? 'Stay connected with upcoming events' }}
+                          {{ $siteSettings['church_city'] ?? 'Accra, Ghana' }}
                         </p>
                       </article>
 
                       <article class="hero-quick-card">
-                        <p class="hero-quick-label">First-time guests</p>
-                        <p class="hero-quick-value">Warm welcome</p>
-                        <p class="hero-quick-meta">Find worship times, location, and ministries in one place.</p>
+                        <p class="hero-quick-label">First-Time Guests</p>
+                        <p class="hero-quick-value">Warm Welcome</p>
+                        <p class="hero-quick-meta">Join us for worship, fellowship, and holy sacraments.</p>
                       </article>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
-                      <a href="{{ $primaryCtaUrl }}" class="btn btn-primary">
-                        {{ $slide['primary_cta_label'] ?? 'Learn More' }}
-                      </a>
-                      <a href="{{ $secondaryCtaUrl }}" class="btn btn-secondary">
-                        {{ $slide['secondary_cta_label'] ?? 'Visit Us' }}
-                      </a>
                     </div>
                   </div>
                 </div>
@@ -318,20 +318,20 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="home-landing-band">
       <div class="home-landing-band-item">
-        <p class="home-landing-band-label">Parish home</p>
-        <p class="home-landing-band-value">{{ $churchName }}</p>
-        <p class="home-landing-band-meta">{{ $visitLocation }}</p>
-      </div>
-      <div class="home-landing-band-item">
-        <p class="home-landing-band-label">Plan your Sunday</p>
+        <p class="home-landing-band-label">Worship & Prayer</p>
         <p class="home-landing-band-value">{{ $siteSettings['service_sunday'] ?? 'Sunday Mass: 7:00 AM & 9:30 AM' }}</p>
-        <p class="home-landing-band-meta">Come early, settle in, and worship with the parish family.</p>
+        <p class="home-landing-band-meta">Weekday Mass, Eucharistic Adoration & confession held weekly.</p>
       </div>
       <div class="home-landing-band-item">
-        <p class="home-landing-band-label">Next step</p>
-        <p class="home-landing-band-value">{{ $nextEvent?->title ?? 'Explore ministries and events' }}</p>
+        <p class="home-landing-band-label">Parish Community</p>
+        <p class="home-landing-band-value">Ministries & Societies</p>
+        <p class="home-landing-band-meta">Find a vibrant spiritual family through active church groups.</p>
+      </div>
+      <div class="home-landing-band-item">
+        <p class="home-landing-band-label">Parish Location</p>
+        <p class="home-landing-band-value">{{ $visitLocation }}</p>
         <p class="home-landing-band-meta">
-          {{ $nextEvent ? \Illuminate\Support\Carbon::parse($nextEvent->date)->format('M d, Y') : 'Find where faith and fellowship meet.' }}
+          {{ $siteSettings['contact_phone'] ?? 'Visit us in Awoshie Anyaa or contact the parish office.' }}
         </p>
       </div>
     </div>
@@ -360,8 +360,8 @@
         </div>
       </div>
       <div class="relative">
-        <div class="absolute -top-5 -left-5 h-20 w-20 rounded-full bg-amber-100"></div>
-        <div class="relative h-[420px] rounded-3xl overflow-hidden shadow-[0_22px_50px_rgba(46,26,15,0.18)] media-frame">
+        <div class="absolute -top-5 -left-5 h-20 w-20 rounded-full bg-slate-200"></div>
+        <div class="relative h-[420px] rounded-3xl overflow-hidden shadow-[0_22px_50px_rgba(15,23,42,0.12)] media-frame">
           <img src="{{ filled($welcomeImage) ? $welcomeImage : asset('images/logo.jpg') }}" alt="Parish life" class="w-full h-full object-cover" loading="lazy">
         </div>
       </div>
@@ -381,7 +381,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         @foreach ($features->take(4) as $feature)
           <article class="card p-6">
-            <div class="h-12 w-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-semibold">
+            <div class="h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">
               {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($feature['title'] ?? 'P', 0, 1)) }}
             </div>
             <h3 class="text-xl mt-4">{{ $feature['title'] ?? '' }}</h3>
@@ -502,12 +502,12 @@
           </div>
           <div class="surface-soft p-6">
             <div class="text-sm text-slate-600">
-              <p class="font-semibold text-[#2b1a12]">Date</p>
+              <p class="font-semibold text-slate-900">Date</p>
               <p>{{ optional($latestSermon->date)->format('M d, Y') }}</p>
             </div>
             @if ($sermonVerses->isNotEmpty())
               <div class="mt-5">
-                <p class="font-semibold text-[#2b1a12] text-sm">Key Verses</p>
+                <p class="font-semibold text-slate-900 text-sm">Key Verses</p>
                 <ul class="mt-3 space-y-2 text-sm text-slate-600">
                   @foreach ($sermonVerses as $verse)
                     <li>{{ $verse }}</li>

@@ -2,16 +2,16 @@
 
 @section('content')
   <section class="relative overflow-hidden hero-3d">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#6B2C2C] via-[#8C6A5D] to-[#6B2C2C]"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.15),_transparent_55%)]"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Contact</p>
+      <p class="section-kicker text-slate-300">Contact</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">We Would Love to Hear from You</h1>
       <p class="text-lg text-white/70 mt-4">Questions, prayer requests, or visiting? Reach out any time.</p>
     </div>
   </section>
 
-  <section class="py-20 bg-[#F1EEE9]">
+  <section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div class="card p-8">

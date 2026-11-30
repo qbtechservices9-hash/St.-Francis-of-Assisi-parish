@@ -6,10 +6,10 @@
 @endphp
 
   <section class="relative overflow-hidden hero-3d">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#6B2C2C] via-[#8C6A5D] to-[#6B2C2C]"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.2),_transparent_58%)]"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Serve With Us</p>
+      <p class="section-kicker text-slate-300">Serve With Us</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">Our Ministries</h1>
       <p class="text-lg text-white/75 mt-4">Find your place to serve, grow, and build community.</p>
       <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.2em] uppercase">
@@ -31,7 +31,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-[#F1EEE9]">
+  <section class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
         @forelse ($ministries as $ministry)
@@ -43,22 +43,22 @@
                 class="w-full h-full object-cover"
                 loading="lazy"
               >
-              <div class="absolute inset-0 bg-gradient-to-t from-[#3b2314]/75 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
             </div>
             <div class="p-6">
               <h3 class="text-2xl">{{ $ministry->name }}</h3>
               <p class="text-slate-600 mt-3">{{ $ministry->description }}</p>
 
               <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-                <a href="mailto:{{ $ministry->contact_email }}" class="rounded-xl border border-[#eadcc9] px-3 py-2 text-amber-700 font-semibold hover:bg-amber-50 transition-colors">
+                <a href="mailto:{{ $ministry->contact_email }}" class="rounded-xl border border-slate-200 px-3 py-2 text-slate-800 font-semibold hover:bg-slate-100 transition-colors">
                   Email Coordinator
                 </a>
                 @if ($ministry->contact_phone)
-                  <a href="tel:{{ $ministry->contact_phone }}" class="rounded-xl border border-[#eadcc9] px-3 py-2 text-amber-700 font-semibold hover:bg-amber-50 transition-colors">
+                  <a href="tel:{{ $ministry->contact_phone }}" class="rounded-xl border border-slate-200 px-3 py-2 text-slate-800 font-semibold hover:bg-slate-100 transition-colors">
                     Call Coordinator
                   </a>
                 @else
-                  <div class="rounded-xl border border-[#eadcc9] px-3 py-2 text-slate-500">
+                  <div class="rounded-xl border border-slate-200 px-3 py-2 text-slate-500">
                     Contact via email
                   </div>
                 @endif
@@ -72,7 +72,7 @@
         @empty
           <div class="col-span-full">
             <div class="surface-soft p-10 text-center">
-              <h3 class="text-2xl font-semibold text-[#2b1a12]">No Ministries Available</h3>
+              <h3 class="text-2xl font-semibold text-slate-900">No Ministries Available</h3>
               <p class="text-slate-600 mt-3">Ministries will appear here once they are added.</p>
             </div>
           </div>
@@ -90,17 +90,17 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="card p-6 text-center">
-          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-semibold">1</div>
+          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">1</div>
           <h3 class="text-xl">Explore</h3>
           <p class="text-slate-600 mt-3">Browse ministries and find one that fits your gifts and passion.</p>
         </div>
         <div class="card p-6 text-center">
-          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-semibold">2</div>
+          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">2</div>
           <h3 class="text-xl">Connect</h3>
           <p class="text-slate-600 mt-3">Reach out to the coordinator and ask about next meeting dates.</p>
         </div>
         <div class="card p-6 text-center">
-          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-semibold">3</div>
+          <div class="mx-auto mb-4 h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center text-lg font-semibold">3</div>
           <h3 class="text-xl">Participate</h3>
           <p class="text-slate-600 mt-3">Attend and start serving with the team in faith and unity.</p>
         </div>
@@ -108,7 +108,7 @@
     </div>
   </section>
 
-  <section class="py-20 bg-gradient-to-r from-[#6B2C2C] via-[#8C6A5D] to-[#6B2C2C] text-white">
+  <section class="py-20 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-3xl md:text-4xl font-semibold">Ready to Get Involved?</h2>
       <p class="text-lg text-white/75 mt-5">

@@ -4,9 +4,9 @@
 
 @section('content')
   <section class="relative overflow-hidden hero-3d">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.18),_transparent_38%),linear-gradient(135deg,#6B2C2C,#8C6A5D_55%,#6B2C2C)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.15),_transparent_38%),linear-gradient(135deg,#0f172a,#1e293b_55%,#0f172a)]"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white hero-intro hero-delay-1">
-      <p class="section-kicker text-amber-300">Church History</p>
+      <p class="section-kicker text-slate-300">Church History</p>
       <h1 class="text-4xl md:text-5xl font-semibold mt-4">Groups &amp; Societies</h1>
       <p class="text-lg text-white/75 mt-4 max-w-3xl mx-auto">
         Discover the church societies and parish groups that have helped shape worship, fellowship, and service through the years.
@@ -30,7 +30,7 @@
           </p>
         </div>
         <div class="card px-6 py-5 min-w-[220px]">
-          <p class="text-sm uppercase tracking-[0.25em] text-[#9b6d4b]">Published entries</p>
+          <p class="text-sm uppercase tracking-[0.25em] text-slate-500">Published entries</p>
           <p class="text-4xl font-semibold mt-3">{{ $societies->count() }}</p>
         </div>
       </div>
@@ -42,7 +42,7 @@
               <p class="section-kicker">Groups</p>
               <h3 class="text-2xl md:text-3xl font-semibold mt-2">Day Born Groups</h3>
             </div>
-            <span class="inline-flex items-center rounded-full bg-amber-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#6B2C2C]">
+            <span class="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
               {{ $groups->count() }} groups
             </span>
           </div>
@@ -63,7 +63,7 @@
             <div class="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-0">
               <div class="p-8 md:p-10">
                 <div class="flex flex-wrap items-center gap-3">
-                  <span class="inline-flex rounded-full bg-amber-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#6B2C2C]">
+                  <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
                     Day Born Group
                   </span>
                 </div>
@@ -73,9 +73,9 @@
                 </div>
               </div>
 
-              <div class="bg-[#F1EEE9] p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-amber-100/70">
+              <div class="bg-slate-100 p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-slate-200">
                 @if ($coverImage)
-                  <div class="rounded-[1.75rem] overflow-hidden shadow-[0_22px_45px_rgba(45,25,14,0.16)]">
+                  <div class="rounded-[1.75rem] overflow-hidden shadow-[0_22px_45px_rgba(15,23,42,0.1)]">
                     <img
                       src="{{ $coverImage }}"
                       alt="{{ $society->name }}"
@@ -84,7 +84,7 @@
                     >
                   </div>
                 @else
-                  <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-amber-100 to-[#ead7bf] flex items-center justify-center text-[#6B2C2C] text-5xl font-semibold">
+                  <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
                     {{ strtoupper(substr($society->name, 0, 1)) }}
                   </div>
                 @endif
@@ -121,7 +121,7 @@
               <p class="section-kicker">Societies</p>
               <h3 class="text-2xl md:text-3xl font-semibold mt-2">Parish Societies</h3>
             </div>
-            <span class="inline-flex items-center rounded-full bg-amber-100 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#6B2C2C]">
+            <span class="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
               {{ $societyEntries->count() }} societies
             </span>
           </div>
@@ -142,7 +142,7 @@
                 <div class="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-0">
                   <div class="p-8 md:p-10">
                     <div class="flex flex-wrap items-center gap-3">
-                      <span class="inline-flex rounded-full bg-amber-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#6B2C2C]">
+                      <span class="inline-flex rounded-full bg-slate-100 border border-slate-200 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-slate-800">
                         Society
                       </span>
                     </div>
@@ -152,9 +152,9 @@
                     </div>
                   </div>
 
-                  <div class="bg-[#F1EEE9] p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-amber-100/70">
+                  <div class="bg-slate-100 p-6 md:p-8 border-t xl:border-t-0 xl:border-l border-slate-200">
                     @if ($coverImage)
-                      <div class="rounded-[1.75rem] overflow-hidden shadow-[0_22px_45px_rgba(45,25,14,0.16)]">
+                      <div class="rounded-[1.75rem] overflow-hidden shadow-[0_22px_45px_rgba(15,23,42,0.1)]">
                         <img
                           src="{{ $coverImage }}"
                           alt="{{ $society->name }}"
@@ -163,7 +163,7 @@
                         >
                       </div>
                     @else
-                      <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-amber-100 to-[#ead7bf] flex items-center justify-center text-[#6B2C2C] text-5xl font-semibold">
+                      <div class="h-72 rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-slate-800 text-5xl font-semibold">
                         {{ strtoupper(substr($society->name, 0, 1)) }}
                       </div>
                     @endif
