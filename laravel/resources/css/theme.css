@@ -10,43 +10,43 @@
   --text-4xl: 2.25rem;
   --font-family-body: "Source Sans 3", "Segoe UI", Tahoma, sans-serif;
   --font-family-display: "Cormorant Garamond", "Times New Roman", serif;
-  --background: #F8F6F3;
-  --foreground: #333333;
+  --background: #FFFFFF;
+  --foreground: #1E293B;
   --card: #FFFFFF;
-  --card-foreground: #333333;
+  --card-foreground: #1E293B;
   --popover: #FFFFFF;
-  --popover-foreground: #333333;
-  --primary: #6B2C2C;
-  --primary-foreground: #F8F6F3;
-  --secondary: #D4AF37;
-  --secondary-foreground: #333333;
-  --muted: #F1EEE9;
-  --muted-foreground: #8C6A5D;
-  --accent: #8C6A5D;
-  --accent-foreground: #333333;
+  --popover-foreground: #1E293B;
+  --primary: #334155;
+  --primary-foreground: #FFFFFF;
+  --secondary: #64748B;
+  --secondary-foreground: #FFFFFF;
+  --muted: #F8FAFC;
+  --muted-foreground: #64748B;
+  --accent: #E2E8F0;
+  --accent-foreground: #0F172A;
   --destructive: #b91c1c;
   --destructive-foreground: #fff7ee;
-  --border: rgba(107, 44, 44, 0.18);
+  --border: #E2E8F0;
   --input: transparent;
   --input-background: #FFFFFF;
-  --switch-background: #E9E1D7;
+  --switch-background: #E2E8F0;
   --font-weight-medium: 600;
   --font-weight-normal: 400;
-  --ring: #D4AF37;
+  --ring: #475569;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.75rem;
-  --sidebar: #F8F6F3;
-  --sidebar-foreground: #333333;
-  --sidebar-primary: #6B2C2C;
-  --sidebar-primary-foreground: #F8F6F3;
-  --sidebar-accent: #EFE9E2;
-  --sidebar-accent-foreground: #333333;
-  --sidebar-border: #E5DDD3;
-  --sidebar-ring: #D4AF37;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1E293B;
+  --sidebar-primary: #334155;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F1F5F9;
+  --sidebar-accent-foreground: #0F172A;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #475569;
 }
 
 .dark {
@@ -92,8 +92,7 @@
   }
 
   body {
-    background: radial-gradient(circle at top, rgba(255, 247, 232, 0.7), transparent 55%),
-      var(--background);
+    background: #FFFFFF;
     color: var(--foreground);
     font-family: var(--font-family-body);
   }

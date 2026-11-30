@@ -8,17 +8,17 @@
   ];
 @endphp
 
-<header class="sticky top-0 z-50 border-b border-[#E5DDD3]/80 bg-[#F8F6F3]/92 backdrop-blur-xl shadow-[0_10px_26px_rgba(107,44,44,0.08)]">
-  <div class="hidden md:block border-b border-[#E5DDD3]/70 bg-[#F3EEE7]">
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl shadow-[0_10px_26px_rgba(15,23,42,0.08)]">
+  <div class="hidden md:block border-b border-slate-200/70 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between text-[0.78rem]">
-      <div class="flex items-center gap-4 text-[#8C6A5D]">
+      <div class="flex items-center gap-4 text-slate-500">
         <span>{{ $siteSettings['service_sunday'] ?? 'Sunday Mass: 7:00 AM & 9:30 AM' }}</span>
       </div>
-      <div class="flex items-center gap-4 text-[#6B2C2C]">
-        <a href="tel:{{ $siteSettings['contact_phone'] ?? '+233000000000' }}" class="hover:text-[#5b2a1e] transition-colors">
+      <div class="flex items-center gap-4 text-slate-700">
+        <a href="tel:{{ $siteSettings['contact_phone'] ?? '+233000000000' }}" class="hover:text-slate-900 transition-colors">
           {{ $siteSettings['contact_phone'] ?? '+233 XX XXX XXXX' }}
         </a>
-        <a href="{{ route('contact') }}" class="hover:text-[#5b2a1e] transition-colors">Visit & Directions</a>
+        <a href="{{ route('contact') }}" class="hover:text-slate-900 transition-colors">Visit & Directions</a>
       </div>
     </div>
   </div>
@@ -30,13 +30,13 @@
           <img
             src="{{ $siteLogoUrl ?? asset('images/logo.jpg') }}"
             alt="{{ $siteSettings['church_name'] ?? 'St. Francis Of Assisi' }} logo"
-            class="w-11 h-11 rounded-full object-cover border border-[#E5DDD3]"
+            class="w-11 h-11 rounded-full object-cover border border-slate-200"
             loading="lazy"
           />
         </div>
         <div class="flex flex-col leading-tight">
           <span class="font-semibold text-[#333333] text-[0.98rem]">{{ $siteSettings['church_name'] ?? 'St. Francis Of Assisi' }}</span>
-          <span class="text-xs text-[#8C6A5D] tracking-wide">{{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}</span>
+          <span class="text-xs text-slate-500 tracking-wide">{{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}</span>
         </div>
       </a>
 
@@ -97,7 +97,7 @@
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label="Toggle navigation menu"
-        class="menu-toggle md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E5DDD3] bg-white/70 text-[#6B2C2C] shadow-sm transition hover:bg-white"
+        class="menu-toggle md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/70 text-slate-700 shadow-sm transition hover:bg-white"
       >
         <svg class="menu-icon-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -108,42 +108,42 @@
       </button>
     </div>
 
-    <div id="mobile-menu" data-mobile-menu aria-hidden="true" class="mobile-menu-panel md:hidden hidden py-4 border-t border-[#E5DDD3]">
+    <div id="mobile-menu" data-mobile-menu aria-hidden="true" class="mobile-menu-panel md:hidden hidden py-4 border-t border-slate-200">
       <div class="space-y-1">
         <a
           href="{{ route('home') }}"
-          class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-white text-[#333333]' : 'text-[#6B2C2C] hover:bg-white/70' }}"
+          class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('home') ? 'bg-white text-[#333333]' : 'text-slate-700 hover:bg-slate-100' }}"
           @if (request()->routeIs('home')) aria-current="page" @endif
         >
           Home
         </a>
         <a
           href="{{ route('about') }}"
-          class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('about', 'history.*') ? 'bg-white text-[#333333]' : 'text-[#6B2C2C] hover:bg-white/70' }}"
+          class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('about', 'history.*') ? 'bg-white text-[#333333]' : 'text-slate-700 hover:bg-slate-100' }}"
           @if (request()->routeIs('about', 'history.*')) aria-current="page" @endif
         >
           About
         </a>
         <a
           href="{{ route('ministries') }}"
-          class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('ministries', 'ministries.show') ? 'bg-white text-[#333333]' : 'text-[#6B2C2C] hover:bg-white/70' }}"
+          class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('ministries', 'ministries.show') ? 'bg-white text-[#333333]' : 'text-slate-700 hover:bg-slate-100' }}"
           @if (request()->routeIs('ministries', 'ministries.show')) aria-current="page" @endif
         >
           Ministries
         </a>
         <div class="pl-6 pr-4 pb-2">
-          <div class="text-xs uppercase tracking-[0.2em] text-[#8C6A5D] mb-2">Ministries</div>
+          <div class="text-xs uppercase tracking-[0.2em] text-slate-500 mb-2">Ministries</div>
           @forelse ($navMinistries as $ministry)
             <a
               href="{{ route('ministries.show', $ministry->slug) }}"
-              class="block py-2 text-sm text-[#6B2C2C] hover:text-[#333333]"
+              class="block py-2 text-sm text-slate-700 hover:text-slate-900"
             >
               {{ $ministry->name }}
             </a>
           @empty
-            <div class="text-xs text-[#8C6A5D]">No ministries yet</div>
+            <div class="text-xs text-slate-500">No ministries yet</div>
           @endforelse
-          <a href="{{ route('ministries') }}" class="inline-block mt-2 text-sm font-semibold text-[#6B2C2C]">
+          <a href="{{ route('ministries') }}" class="inline-block mt-2 text-sm font-semibold text-slate-700">
             View All Ministries
           </a>
         </div>
@@ -151,14 +151,14 @@
           @php($isActive = $link['route'] ? request()->routeIs(...($link['active'] ?? [$link['route']])) : false)
           <a
             href="{{ $link['route'] ? route($link['route']) : '#' }}"
-            class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ $isActive ? 'bg-white text-[#333333]' : 'text-[#6B2C2C] hover:bg-white/70' }}"
+            class="block py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors {{ $isActive ? 'bg-white text-[#333333]' : 'text-slate-700 hover:bg-slate-100' }}"
             @if ($isActive) aria-current="page" @endif
           >
             {{ $link['label'] }}
           </a>
         @endforeach
       </div>
-      <a href="{{ route('contact') }}" class="mt-3 inline-flex w-full items-center justify-center rounded-full bg-[#6B2C2C] px-4 py-2.5 text-sm font-semibold text-white shadow">
+      <a href="{{ route('contact') }}" class="mt-3 inline-flex w-full items-center justify-center rounded-full bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow">
         Join Us Sunday
       </a>
     </div>

@@ -1,4 +1,4 @@
-<footer class="bg-[#1f140e] text-[#f3e7d8]">
+<footer class="bg-slate-900 text-slate-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div class="rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -14,17 +14,17 @@
             </div>
             <div>
               <div class="font-semibold text-white">{{ $siteSettings['church_name'] ?? 'St. Francis Of Assisi' }}</div>
-              <div class="text-xs text-[#cdb8a7]">{{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}</div>
+              <div class="text-xs text-slate-400">{{ $siteSettings['church_location'] ?? 'Awoshie Anyaa' }}</div>
             </div>
           </div>
-          <p class="text-sm text-[#cdb8a7]">
+          <p class="text-sm text-slate-400">
             A Catholic family walking in faith, serving in love, and building hope in our community.
           </p>
         </div>
 
         <div>
           <h3 class="font-semibold text-white mb-4">Explore</h3>
-          <ul class="space-y-2 text-sm text-[#d9c8b9]">
+          <ul class="space-y-2 text-sm text-slate-300">
             <li><a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a></li>
             <li><a href="{{ route('about') }}" class="hover:text-white transition-colors">About</a></li>
             <li><a href="{{ route('ministries') }}" class="hover:text-white transition-colors">Ministries</a></li>
@@ -37,7 +37,7 @@
 
         <div>
           <h3 class="font-semibold text-white mb-4">Worship Schedule</h3>
-          <ul class="space-y-2 text-sm text-[#d9c8b9]">
+          <ul class="space-y-2 text-sm text-slate-300">
             <li>{{ $siteSettings['service_sunday'] ?? 'Sunday Mass: 7:00 AM & 9:30 AM' }}</li>
             <li>{{ $siteSettings['service_wednesday'] ?? 'Monday, Wednesday & Friday Mass: 6:00 AM' }}</li>
             <li>{{ $siteSettings['service_friday'] ?? 'Sunday Adoration: 5:00 PM' }}</li>
@@ -46,7 +46,7 @@
 
         <div>
           <h3 class="font-semibold text-white mb-4">Reach Us</h3>
-          <ul class="space-y-2 text-sm text-[#d9c8b9]">
+          <ul class="space-y-2 text-sm text-slate-300">
             <li>{{ $siteSettings['church_city'] ?? 'Accra, Ghana' }}</li>
             <li>{{ $siteSettings['contact_phone'] ?? '+233 XX XXX XXXX' }}</li>
             <li>{{ $siteSettings['contact_email'] ?? 'info@stfrancisawoshie.org' }}</li>
@@ -56,7 +56,7 @@
             <a
               href="{{ $siteSettings['social_facebook'] ?? '#' }}"
               aria-label="Facebook"
-              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#e6d6c6] transition hover:border-amber-300 hover:text-amber-100"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-slate-300 transition hover:border-slate-400 hover:text-white"
               target="_blank"
               rel="noopener"
             >
@@ -68,7 +68,7 @@
             <a
               href="{{ $siteSettings['social_twitter'] ?? '#' }}"
               aria-label="Twitter/X"
-              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#e6d6c6] transition hover:border-amber-300 hover:text-amber-100"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-slate-300 transition hover:border-slate-400 hover:text-white"
               target="_blank"
               rel="noopener"
             >
@@ -80,7 +80,7 @@
             <a
               href="{{ $siteSettings['social_instagram'] ?? '#' }}"
               aria-label="Instagram"
-              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#e6d6c6] transition hover:border-amber-300 hover:text-amber-100"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-slate-300 transition hover:border-slate-400 hover:text-white"
               target="_blank"
               rel="noopener"
             >
@@ -92,7 +92,7 @@
             <a
               href="{{ $siteSettings['social_youtube'] ?? '#' }}"
               aria-label="YouTube"
-              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#e6d6c6] transition hover:border-amber-300 hover:text-amber-100"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-slate-300 transition hover:border-slate-400 hover:text-white"
               target="_blank"
               rel="noopener"
             >
@@ -104,7 +104,7 @@
             <a
               href="{{ $siteSettings['social_tiktok'] ?? '#' }}"
               aria-label="TikTok"
-              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#e6d6c6] transition hover:border-amber-300 hover:text-amber-100"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-slate-300 transition hover:border-slate-400 hover:text-white"
               target="_blank"
               rel="noopener"
             >
@@ -117,7 +117,7 @@
         </div>
       </div>
 
-      <div class="border-t border-white/10 mt-10 pt-6 text-center text-xs text-[#cdb8a7]">
+      <div class="border-t border-white/10 mt-10 pt-6 text-center text-xs text-slate-400">
         <p>&copy; {{ date('Y') }} St. Francis Of Assisi Catholic Church, Awoshie Anyaa. All rights reserved.</p>
       </div>
     </div>
